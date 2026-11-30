@@ -784,6 +784,18 @@ body.fast .lights{animation-duration:.22s}
 body.read #led{font-family:"Jersey 10",monospace!important}
 #betbox{background:var(--panel);border:3px solid #6d878c;border-radius:12px;box-shadow:0 6px 0 var(--edge);padding:16px}
 #betbox .betlabel{margin-top:0}
+/* Farbige Walzenfelder */
+.reel .cell.m1{color:#8a8f9a!important}
+.reel .cell.m2{color:#1d6fe0!important}
+.reel .cell.m3{color:#a020c8!important;background:linear-gradient(90deg,#0000,#d9a8ff66,#0000)}
+.reel .cell.m5{color:#ffd23f!important;-webkit-text-stroke:6px #8a1f30;paint-order:stroke fill;background:radial-gradient(ellipse at center,#ff4d5e88,#0000 70%);animation:m5glow .8s ease-in-out infinite alternate}
+@keyframes m5glow{to{filter:brightness(1.25) drop-shadow(0 0 6px #ffc531)}}
+.reel .cell.gw{color:#0b7a50}.reel .cell.gg{color:#c4161c}.reel .cell.gb{color:#1b55c4}.reel .cell.gs{color:#7a2ab8}
+.reel .cell.th{position:relative}
+.reel .cell.t0{color:#c4161c}.reel .cell.t1{color:#1b55c4}.reel .cell.t2{color:#0b7a50}.reel .cell.t3{color:#b85c00}.reel .cell.t4{color:#7a2ab8}.reel .cell.t5{color:#0b7d8c}
+.reel .cell{position:relative}
+.reel.hot .cell.m5,.reel.hot .cell.m3{animation:none}
+@media(prefers-reduced-motion:reduce){.reel .cell.m5{animation:none}}
 </style>
 </head>
 <body>
@@ -1012,7 +1024,10 @@ function draw(){if(!bag.length)bag=[...S];return bag.splice(R()*bag.length|0,1)[
 let ac,mute=false;
 function beep(f,d=.06,t=0,type="square",v=.05){if(mute)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)}catch(e){}}
 $("sound").onclick=()=>{mute=!mute;$("sound").lastChild.textContent="Ton: "+(mute?"aus":"an")};
-function strip(i,list){$("r"+i).replaceChildren(...list.map(t=>{const d=document.createElement("div");d.className="cell";d.textContent=t;return d}))}
+// Farben auf den Walzen: Multiplikator nach Wert, Stilmittel nach Gruppe, Thema mit eigener Farbe
+const GRP={w:["Alliteration","Anapher","Epipher","Repetitio","Parallelismus","Pleonasmus","Tautologie"],g:["Antithese","Oxymoron","Paradoxon","Chiasmus","Ironie","Litotes"],b:["Metapher","Metonymie","Personifikation","Symbol","Vergleich","Hyperbel","Euphemismus","Onomatopoesie","Neologismus"],s:["Ellipse","Inversion","Parenthese","Hypotaxe","Parataxe","Correctio","Rhetorische Frage","Klimax"]};
+function cellCls(t){const m=/^×(\d)$/.exec(t);if(m)return" m"+m[1];const ti=T.indexOf(t);if(ti>=0)return" th t"+(ti%6);for(const k in GRP)if(GRP[k].includes(t))return" gp g"+k;return""}
+function strip(i,list){$("r"+i).replaceChildren(...list.map(t=>{const d=document.createElement("div");d.className="cell"+cellCls(t);d.textContent=t;return d}))}
 const pools=[()=>rnd(S)[0],()=>rnd(T),()=>"×"+rnd(M)];
 function idle(){reels().forEach(r=>r.classList.remove("lock","hot","wait"));pools.forEach((f,i)=>{const e=$("r"+i);e.style.transition="none";e.style.transform="";strip(i,[f(),["Dreh","mich","!"][i],f()])})}
 function roll(i,end,ms){const e=$("r"+i),f=pools[i],old=[...e.children].slice(-3).map(c=>c.textContent),n=18+i*18;
