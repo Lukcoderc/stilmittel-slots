@@ -1181,7 +1181,7 @@ function renderEmo(){$("emopick").replaceChildren(...EMOS.map(x=>{const b=docume
 renderEmo();
 // ===== Verbindung (PeerJS) =====
 const PEERJS="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js",PFX="stilmittel-slots-v1-";
-const OFFLINE="Keine Verbindung zum Online-Server. Prüfe dein Internet. In der Vorschau von Claude geht der Online-Modus nicht: Öffne dafür lukcoderc.github.io/stilmittel-slots";
+const OFFLINE="Keine Internetverbindung. Prüfe dein Internet und versuche es nochmal.";
 function loadPeer(){return window.Peer?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement("script");s.src=PEERJS;s.onload=ok;s.onerror=()=>no();document.head.append(s)})}
 const popt=()=>window.PEER_OPT||{debug:0};
 function code4(){const A="ABCDEFGHJKLMNPQRSTUVWXYZ";let c="";for(let i=0;i<4;i++)c+=A[Math.random()*A.length|0];return c}
