@@ -510,8 +510,8 @@ body:has(#tour:not([hidden])) .logo,body:has(#duel:not([hidden])) .logo{width:mi
 /* Turnier: längeres Rad und Wiederholung */
 .repeat{position:fixed;inset:0;z-index:13;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;pointer-events:none;background:#0a041899;animation:rpbg 2.6s forwards}
 @keyframes rpbg{0%{opacity:0}10%,80%{opacity:1}100%{opacity:0}}
-.rp-ic{font-size:5rem;line-height:1;animation:rpspin 1.3s cubic-bezier(.4,0,.2,1) 2}
-@keyframes rpspin{from{transform:rotate(0)}to{transform:rotate(-720deg)}}
+.rp-ic{width:150px;height:76px;filter:drop-shadow(4px 0 0 #170a2e) drop-shadow(-4px 0 0 #170a2e) drop-shadow(0 4px 0 #170a2e) drop-shadow(0 -4px 0 #170a2e);background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2014%207%27%20shape-rendering%3D%27crispEdges%27%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M6%200h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M13%200h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M4%201h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M5%201h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M6%201h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M11%201h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M12%201h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M13%201h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M2%202h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M3%202h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M4%202h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M5%202h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M6%202h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M9%202h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M10%202h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M11%202h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M12%202h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M13%202h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M0%203h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M1%203h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M2%203h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M3%203h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M4%203h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M5%203h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M6%203h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M7%203h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M8%203h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M9%203h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M10%203h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M11%203h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M12%203h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M13%203h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M2%204h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M3%204h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M4%204h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M5%204h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M6%204h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M9%204h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M10%204h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M11%204h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M12%204h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M13%204h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M4%205h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M5%205h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M6%205h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M11%205h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M12%205h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M13%205h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M6%206h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23ffc531%27%20d%3D%27M13%206h1v1h-1z%27/%3E%3C/svg%3E") center/contain no-repeat;image-rendering:pixelated;animation:rprew .45s ease-in-out 5}
+@keyframes rprew{50%{transform:translateX(-26px)}}
 .rp-t{font-size:clamp(3rem,14vw,5.5rem);line-height:1;color:var(--bulb);-webkit-text-stroke:8px #170a2e;paint-order:stroke fill;text-shadow:0 6px 0 #170a2e;animation:slam .5s cubic-bezier(.2,1.8,.4,1) both,wob .4s .5s ease-in-out infinite alternate}
 .rp-s{font-size:1.6rem;color:#fff;background:var(--red);padding:4px 14px;border-radius:10px;border:3px solid #fff;animation:fadeup .4s .3s both}
 #dq.rewind{animation:rewind 1.3s ease-in-out}
@@ -520,6 +520,32 @@ body.read .rp-t{font-family:"Jersey 10",monospace!important}
 .emopick{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
 .emopick button{font-size:1.6rem;padding:6px 0;background:var(--edge);box-shadow:0 3px 0 #060f40;border:3px solid transparent;font-family:system-ui,sans-serif!important}
 .emopick button.sel{border-color:var(--bulb);background:var(--blue);transform:translateY(-3px)}
+/* Gegner-Ankündigung */
+.vsi{position:fixed;inset:0;z-index:13;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#0a0418ee;pointer-events:none;overflow:hidden;animation:fadeup .25s both}
+.vsi.out{animation:vsout .5s forwards}@keyframes vsout{to{opacity:0;transform:scale(1.15)}}
+.vsi-h{font-size:clamp(1.8rem,7vw,2.6rem);color:#fff;animation:fadeup .4s .1s both}
+.vsi-row{display:flex;align-items:center;gap:10px;width:min(760px,94vw)}
+.vsi-p{flex:1;min-width:0;padding:18px 10px;border-radius:14px;border:4px solid #fff;text-align:center;box-shadow:0 0 0 4px #170a2e,0 10px 0 4px #0009}
+.vsi-p b{display:block;font-weight:400;font-size:clamp(1.6rem,7vw,3rem);line-height:1.05;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-shadow:3px 3px 0 #170a2e}
+.vsi-p small{font-size:1.1rem;color:#fff;opacity:.85}
+.vsi-p.me{background:var(--blue);animation:vsl .5s .35s cubic-bezier(.2,1.4,.4,1) both}
+.vsi-p.op{background:var(--red);animation:vsr .5s .35s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes vsl{from{transform:translateX(-120vw)}}@keyframes vsr{from{transform:translateX(120vw)}}
+.vsi-vs{font-size:clamp(3rem,13vw,5.5rem);line-height:1;color:var(--bulb);-webkit-text-stroke:8px #170a2e;paint-order:stroke fill;text-shadow:0 6px 0 #170a2e;animation:slam .45s .85s cubic-bezier(.2,1.8,.4,1) both}
+.vsi-r{font-size:1.4rem;color:var(--bulb);animation:fadeup .4s 1.3s both}
+@media(max-width:520px){.vsi-row{flex-direction:column}.vsi-p{width:100%}}
+/* Ausgeschieden */
+.dendp{font-size:2.4rem;color:#fff;background:var(--edge);border-radius:12px;padding:8px;margin:8px 0;border:3px solid var(--bulb)}
+.dendst{font-size:1.35rem;margin-bottom:10px}
+#dendbtn{margin-top:10px}
+.dend.outscr{padding:24px 18px}
+/* Übersicht als Bild */
+.vsave{width:100%;margin-top:14px;background:#7b2cbf;box-shadow:0 5px 0 #4a1677;font-size:1.5rem;animation:fadeup .5s 3.3s both}
+#victory .vsave[hidden]{display:none}
+.imgsheet{max-width:900px;text-align:center}
+.imgsheet img{width:100%;margin:12px 0;border-radius:10px;border:3px solid #4b6066;image-rendering:auto}
+#imgview{z-index:16}
+body.read :is(.vsi-vs,.dendp){font-family:"Jersey 10",monospace!important}
 </style>
 </head>
 <body>
@@ -530,6 +556,7 @@ body.read .rp-t{font-family:"Jersey 10",monospace!important}
 <h2 id="vtitle" class="vtitle"></h2>
 <div id="podium" class="podium"></div>
 <div class="card vmiss"><h3>Nochmal üben</h3><div id="vmiss"></div></div>
+<button id="vsave" class="vsave" hidden>Turnier-Übersicht als Bild speichern</button>
 <div class="row vbtns"><button class="big" id="vagain">Nochmal spielen</button><button id="vhome">Startseite</button></div>
 </div></div>
 <div id="modepick" class="overlay" hidden><div class="card sheet">
@@ -540,6 +567,7 @@ body.read .rp-t{font-family:"Jersey 10",monospace!important}
 </div>
 <button class="small" id="mpclose" style="width:100%">Abbrechen</button>
 </div></div>
+<div id="imgview" class="overlay" hidden><div class="card sheet imgsheet"><h2>Turnier-Übersicht</h2><img id="imgprev" alt="Turnier-Übersicht"><p class="facts">Falls der Download nicht startet: Bild gedrückt halten oder Rechtsklick und „Bild speichern“.</p><button class="big" id="imgclose">Schließen</button></div></div>
 <div id="pop" hidden><div id="word"></div><div class="math"><span id="mb"></span><i>×</i><span id="mm"></span></div><div id="total"></div><div id="wallet"><span id="wname"></span><b><i class="gold"></i><span id="wval"></span></b></div><div id="extra"></div><small>Tippen zum Weiterspielen</small></div>
 <main>
 <header class="logo"><h1 aria-label="Stilmittel Slots"><div class="w1" aria-hidden="true"><span style="--c:var(--l0);--i:0">S</span><span style="--c:var(--l1);--i:1">T</span><span style="--c:var(--l2);--i:2">I</span><span style="--c:var(--l3);--i:3">L</span><span style="--c:var(--l4);--i:4">M</span><span style="--c:var(--l5);--i:5">I</span><span style="--c:var(--l0);--i:6">T</span><span style="--c:var(--l1);--i:7">T</span><span style="--c:var(--l2);--i:8">E</span><span style="--c:var(--l3);--i:9">L</span></div><div class="w2" aria-hidden="true"><span style="--c:var(--l2);--i:2">S</span><span style="--c:var(--l3);--i:3">L</span><span style="--c:var(--l4);--i:4">O</span><span style="--c:var(--l5);--i:5">T</span><span style="--c:var(--l0);--i:6">S</span></div></h1><b>★</b><b>★</b><b>★</b><b>★</b></header>
@@ -660,7 +688,7 @@ body.read .rp-t{font-family:"Jersey 10",monospace!important}
 <p id="dmsg" class="dmsg"></p>
 <p id="dsol" class="dsol" hidden></p>
 </div>
-<div id="dend" class="card dend" hidden><p id="dendt" class="dendt"></p><p id="dends" class="waitmsg"></p></div>
+<div id="dend" class="card dend" hidden><p id="dendt" class="dendt"></p><p id="dendp" class="dendp" hidden></p><p id="dendst" class="dendst" hidden></p><p id="dends" class="waitmsg"></p><button class="big" id="dendbtn" hidden>Zur Turnierübersicht</button></div>
 </section>
 
 <section id="game" hidden style="display:flex;flex-direction:column;gap:14px">
@@ -985,7 +1013,7 @@ const BK="stilmittelSlotsBest";
 function loadBest(){try{return JSON.parse(localStorage.getItem(BK))||[]}catch(e){return[]}}
 function saveBest(p){const l=loadBest();l.push({n:p.n,c:p.c,g:goal,r:rounds,d:new Date().toLocaleDateString("de-AT")});l.sort((a,b)=>b.c-a.c||a.r-b.r);try{localStorage.setItem(BK,JSON.stringify(l.slice(0,10)))}catch(e){}}
 function li(cls,...parts){const e=document.createElement("li");if(cls)e.className=cls;parts.forEach(t=>{const s=document.createElement("span");s.textContent=t;e.append(s)});return e}
-function showVictory(){stopTimer();closePop();document.querySelector(".vmiss").hidden=vicTour;$("vagain").textContent=NET?"Zurück zur Lobby":"Nochmal spielen";if(winner&&!vicTour)saveBest(winner);
+function showVictory(){stopTimer();closePop();$("vsave").hidden=!vicTour;document.querySelector(".vmiss").hidden=vicTour;$("vagain").textContent=NET?"Zurück zur Lobby":"Nochmal spielen";if(winner&&!vicTour)saveBest(winner);
  const v=$("victory");v.className="overlay"+(winner?"":" lost");v.scrollTop=0;
  // Titel mit bunten, einzeln einfliegenden Buchstaben
  const words=(winner?winner.n+" gewinnt!":"Game over!").split(" ");let k=0;
@@ -1164,7 +1192,7 @@ function clientMsg(m){if(!NET||!m)return;
   if(!NET.running||$("online").hidden===false)showLobby();else NET.lobbyLater=true}
  else if(m.t=="err"){clearTimeout(NET.g);busy(false);netClose();onErr(m.m)}
  else if(m.t=="start")startGame(m);
- else if(m.t=="tour"){if(!NET.running){NET.running=true;show("tour")}renderBracket(m.v)}
+ else if(m.t=="tour"){if(!NET.running){NET.running=true;CL.pts=0;show("tour")}renderBracket(m.v)}
  else if(m.t=="duel")duelMsg(m);
  else if(m.t=="tend")tourEnd(m);
  else if(m.t=="act")apply(m);
@@ -1245,7 +1273,7 @@ function tourTick(){if(!TOUR||TOUR.done)return;const R=TOUR.rounds;
  bcastTour()}
 function startOrSkip(m){const ga=!m.a||m.a.gone,gb=!m.b||m.b.gone;
  if(ga||gb){m.st="done";m.bye=true;m.w=!ga?"a":!gb?"b":null;return}
- m.st="play";setTimeout(()=>matchQ(m),900*TS())}
+ m.st="play";m.phase="intro";duelSend(m);setTimeout(()=>matchQ(m),3600*TS())}
 // --- Host: Fragen eines Duells ---
 function matchQ(m){if(m.st!="play")return;m.qn++;const qt=Math.random()*QT.length|0,T_=QT[qt],s=hrnd(S);
  const opts=[s];let g=0;while(opts.length<4&&g++<300){const x=hrnd(S);if(!opts.includes(x))opts.push(x)}hshuf(opts);
@@ -1264,7 +1292,7 @@ function duelSend(m){[["a",m.a],["b",m.b]].forEach(([sd,p])=>{if(!p||p.gone)retu
  tsend(p.id,{t:"duel",m:m.id,label:m.r<0?"Spiel um Platz 3":RN(m.r,TOUR.rounds.length),opp:op?op.n:"",my:m["s"+sd],op:m["s"+other(sd)],qn:m.qn,phase:m.phase,
   q:q&&{k:q.k,qt:q.qt,prompt:q.prompt,text:q.text,opts:q.opts,long:q.long,correct:m.phase=="result"||m.phase=="done"?q.correct:-1,sol:m.phase=="result"?q.sol:""},
   left:m.phase=="ask"?Math.max(0,m.deadline-Date.now()):0,wrongMe:q?q.wrong[sd]??-1:-1,wrongOp:q?q.wrong[other(sd)]!=null:false,
-  res:m.last?(m.last.win==sd?"me":m.last.win?"op":m.last.why):"",won:m.phase=="done"?m.w==sd:null,third:m.r<0,final:m.r==TOUR.rounds.length-1,semi:!!TOUR.third&&m.r==TOUR.rounds.length-2})})}
+  res:m.last?(m.last.win==sd?"me":m.last.win?"op":m.last.why):"",won:m.phase=="done"?m.w==sd:null,r:m.r<0?TOUR.rounds.length-2:m.r,R:TOUR.rounds.length,S:2**TOUR.rounds.length,N:TOUR.players.length,third:m.r<0,final:m.r==TOUR.rounds.length-1,semi:!!TOUR.third&&m.r==TOUR.rounds.length-2})})}
 function tourGone(id){if(!TOUR)return;const p=TOUR.players.find(x=>x.id==id);if(!p||p.gone)return;p.gone=true;
  allMatches().forEach(m=>{if(m.st=="play"&&(m.a==p||m.b==p))matchDone(m,m.a==p?"b":"a")});tourTick()}
 function tourView(){const mv=m=>({a:m.a&&m.a.n,b:m.b&&m.b.n,sa:m.sa,sb:m.sb,st:m.st,w:m.w,qn:m.qn,ready:m.ready,bye:!!m.bye});
@@ -1276,7 +1304,7 @@ function tourFinish(){if(TOUR.done)return;TOUR.done=true;const R=TOUR.rounds,f=R
  const wins=p=>allMatches().filter(m=>m.st=="done"&&!m.bye&&m.w&&side(m,m.w)==p).length;
  TOUR.places=pl.map(p=>({n:p.n,c:wins(p)}));const msg={t:"tend",places:TOUR.places};NET.conns.forEach(c=>c.open&&c.send(msg));
  setTimeout(()=>tourEnd(msg),400)}
-function tourEnd(m){NET&&(NET.running=false);clearDuel();vicTour=true;P=m.places.map(p=>({n:p.n,c:p.c}));winner=P[0]||null;over=true;mist={};showVictory()}
+function tourEnd(m){CL.places=m.places;NET&&(NET.running=false);clearDuel();vicTour=true;P=m.places.map(p=>({n:p.n,c:p.c}));winner=P[0]||null;over=true;mist={};showVictory()}
 
 // --- Ansicht: Turnierbaum ---
 function renderBracket(v){CL.view=v;const box=$("bracket");if(!box)return;const R=v.rounds.length;
@@ -1299,6 +1327,8 @@ function myLobbyName(){const p=NET&&NET.lobby&&NET.lobby.find(x=>x.id==NET.me);r
 const CL={view:null,k:null,end:0,tid:0,picked:-1,m:null,phase:""};
 function clearDuel(){clearInterval(CL.tid);CL.tid=0;CL.k=null;CL.m=null}
 function duelMsg(d){if(d.phase=="done"){duelDone(d);return}
+ if(d.phase=="intro"){clearDuel();show("duel");$("dme").textContent=myLobbyName()||"Du";$("dop").textContent=d.opp;$("dms").textContent=0;$("dos").textContent=0;$("dround").textContent=`${d.label} · Best of 3`;
+  $("dq").hidden=$("dreel").hidden=$("dend").hidden=true;vsIntro(d);return}
  if($("duel").hidden){show("duel")}
  $("dme").textContent=myLobbyName()||"Du";$("dop").textContent=d.opp;$("dms").textContent=d.my;$("dos").textContent=d.op;$("dround").textContent=`${d.label} · Best of 3 · Frage ${d.qn}`;
  $("dend").hidden=true;
@@ -1321,11 +1351,11 @@ function duelMsg(d){if(d.phase=="done"){duelDone(d);return}
  if(d.phase=="result"){clearInterval(CL.tid);$("dtimer").firstChild.style.width="0%";btns.forEach((b,i)=>{b.disabled=true;if(i==d.q.correct)b.classList.add("right");if(i==d.wrongMe)b.classList.add("wrong")});
   const t={me:"🎉 Punkt für dich! Du warst am schnellsten.",op:"😬 Dein Gegner war schneller.",bothwrong:"Beide falsch – es gibt eine neue Frage.",time:"⏱ Zeit um – es gibt eine neue Frage."}[d.res]||"";
   $("dmsg").textContent=t;$("dsol").hidden=false;$("dsol").textContent=d.q.sol;
-  if(CL.phase!="res:"+d.q.k){CL.phase="res:"+d.q.k;if(d.res=="me"){[523,659,784,1047].forEach((f,i)=>beep(f,.15,i*.08));const r=$("dms").getBoundingClientRect();burst(r.x+r.width/2,r.y+r.height/2,60);coins(12);bumpEl($("dms"))}
+  if(CL.phase!="res:"+d.q.k){CL.phase="res:"+d.q.k;if(d.res=="me"){CL.pts=(CL.pts||0)+1;[523,659,784,1047].forEach((f,i)=>beep(f,.15,i*.08));const r=$("dms").getBoundingClientRect();burst(r.x+r.width/2,r.y+r.height/2,60);coins(12);bumpEl($("dms"))}
    else if(d.res=="op"){beep(220,.25,0,"sawtooth",.1);bumpEl($("dos"))}else repeatFx(d.res)}}
  else $("dsol").hidden=true}
 function repeatFx(why){const o=document.createElement("div");o.className="repeat";
- o.innerHTML='<div class="rp-ic">🔄</div><div class="rp-t">NEUE FRAGE!</div><div class="rp-s"></div>';o.querySelector(".rp-s").textContent=why=="time"?"⏱ Die Zeit ist um":"✘ Beide lagen falsch";document.body.append(o);
+ o.innerHTML='<div class="rp-ic"></div><div class="rp-t">NEUE FRAGE!</div><div class="rp-s"></div>';o.querySelector(".rp-s").textContent=why=="time"?"Die Zeit ist um":"Beide lagen falsch";document.body.append(o);
  shakeEl($("dq"));$("dq").classList.add("rewind");setTimeout(()=>$("dq").classList.remove("rewind"),1400);
  for(let i=0;i<10;i++)beep(900-i*60,.05,i*.05,"square",.05);for(let i=0;i<10;i++)beep(300+i*70,.05,.6+i*.04,"square",.05);
  setTimeout(()=>o.remove(),2600)}
@@ -1336,15 +1366,62 @@ function spinType(qt){const e=$("dr"),names=QT.map(x=>x.n),list=[];for(let i=0;i
  setTimeout(()=>{beep(200,.25,0,"triangle",.3);const r=e.parentNode.getBoundingClientRect();burst(r.x+r.width/2,r.y+r.height/2,30)},ms)}
 function dTimer(left){clearInterval(CL.tid);const bx=$("dtimer"),end=Date.now()+left,max=25000*TS();let last=99;
  const upd=()=>{const l=Math.max(0,end-Date.now()),s=Math.ceil(l/1000);bx.firstChild.style.width=l/max*100+"%";bx.lastChild.textContent="⏱ "+s+" s";bx.classList.toggle("low",s<=5);if(s<last){last=s;if(s<=5&&s>0)beep(1200,.04,0,"square",.05)}if(!l)clearInterval(CL.tid)};upd();CL.tid=setInterval(upd,100)}
-function duelDone(d){clearDuel();show("duel");$("dq").hidden=true;$("dreel").hidden=true;$("dend").hidden=false;$("dms").textContent=d.my;$("dos").textContent=d.op;
- const w=d.won;$("dendt").textContent=w?(d.final?"🏆 Turniersieg!":d.third?"🥉 Platz 3!":"Sieg! Du bist weiter!"):(d.final?"🥈 Knapp! Platz 2":d.third?"Platz 4":d.semi?"Halbfinale verloren":"Ausgeschieden");
- $("dends").textContent=w?(d.final||d.third?"Gleich kommt die Siegerehrung …":"Warte auf deinen nächsten Gegner …"):(d.final||d.third?"Gleich kommt die Siegerehrung …":d.semi?"Gleich spielst du um Platz 3!":"Gut gekämpft! Du kannst jetzt zuschauen.");
- $("dend").className="card dend "+(w?"good":"bad");
- if(w){banner("SIEG!");coins(50);[523,659,784,1047,1319].forEach((f,i)=>beep(f,.2,i*.09));burst(innerWidth/2,innerHeight/2,120)}else{[392,330,262].forEach((f,i)=>beep(f,.3,i*.2,"sawtooth",.08))}
- setTimeout(()=>{if(!$("duel").hidden&&!CL.k&&!$("dend").hidden){show("tour");if(CL.view)renderBracket(CL.view)}},4000)}
 function shakeEl(e){e.classList.remove("shake");e.offsetWidth;e.classList.add("shake")}
 function bumpEl(e){e.classList.remove("bumpx");e.offsetWidth;e.classList.add("bumpx")}
 $("tleave").onclick=()=>{netClose();TOUR=null;clearDuel();showOnline()};
+
+
+// ===== Turnier: Gegner-Ankündigung, Ausscheiden, Übersicht als Bild =====
+function vsIntro(d){document.querySelectorAll(".vsi").forEach(x=>x.remove());const o=document.createElement("div");o.className="vsi";
+ o.innerHTML='<p class="vsi-h">Dein Gegner ist …</p><div class="vsi-row"><div class="vsi-p me"><b></b><small>Du</small></div><div class="vsi-vs">VS</div><div class="vsi-p op"><b></b><small>Gegner</small></div></div><p class="vsi-r"></p>';
+ o.querySelector(".me b").textContent=myLobbyName()||"Du";o.querySelector(".op b").textContent=d.opp;o.querySelector(".vsi-r").textContent=`${d.label} · Best of 3`;
+ document.body.append(o);for(let i=0;i<8;i++)beep(250+i*60,.04,i*.03,"triangle",.06);
+ setTimeout(()=>{beep(90,.4,0,"sawtooth",.18);const r=o.querySelector(".vsi-vs").getBoundingClientRect();burst(r.x+r.width/2,r.y+r.height/2,90);shakeEl(o.querySelector(".vsi-row"))},900);
+ setTimeout(()=>[523,659,784].forEach((f,i)=>beep(f,.12,i*.07)),1400);
+ setTimeout(()=>o.classList.add("out"),3000*TS());setTimeout(()=>o.remove(),3500*TS())}
+function placeRange(d){const lo=d.S/2**(d.r+1)+1,hi=Math.min(d.S/2**d.r,d.N);return lo>=hi?"Platz "+lo:`Platz ${lo} bis ${hi}`}
+function duelDone(d){clearDuel();show("duel");$("dq").hidden=true;$("dreel").hidden=true;$("dend").hidden=false;$("dms").textContent=d.my;$("dos").textContent=d.op;
+ const w=d.won,out=!w&&!d.semi&&!d.final&&!d.third,endPlace=d.final?(w?1:2):d.third?(w?3:4):0;
+ $("dendt").textContent=endPlace?`Platz ${endPlace}!`:w?"Sieg! Du bist weiter!":d.semi?"Halbfinale verloren":"Ausgeschieden";
+ $("dendp").hidden=!out;$("dendst").hidden=!(out||endPlace);$("dendbtn").hidden=!(out||endPlace);
+ if(out){$("dendp").textContent=placeRange(d);}
+ $("dendst").textContent=out?`Du bist bis ins ${RN(d.r,d.R)} gekommen und hast ${CL.pts} Punkt${CL.pts==1?"":"e"} geholt.`:`Du hast im Turnier ${CL.pts} Punkt${CL.pts==1?"":"e"} geholt.`;
+ $("dends").hidden=out;$("dends").textContent=w?(endPlace?"Gleich kommt die Siegerehrung …":"Warte auf deinen nächsten Gegner …"):(endPlace?"Gleich kommt die Siegerehrung …":"Gleich spielst du um Platz 3!");
+ $("dend").className="card dend "+(w?"good":"bad")+(out?" outscr":"");
+ if(w){banner("SIEG!");coins(50);[523,659,784,1047,1319].forEach((f,i)=>beep(f,.2,i*.09));burst(innerWidth/2,innerHeight/2,120)}else{[392,330,262].forEach((f,i)=>beep(f,.3,i*.2,"sawtooth",.08))}
+ if(w&&!endPlace)setTimeout(()=>{if(!$("duel").hidden&&!CL.k&&!$("dend").hidden){show("tour");if(CL.view)renderBracket(CL.view)}},4000)}
+$("dendbtn").onclick=()=>{show("tour");if(CL.view)renderBracket(CL.view)};
+
+// Übersicht des ganzen Turniers als Bild
+async function tourImage(){const v=CL.view;if(!v)return;try{await document.fonts.load("20px 'Jersey 10'")}catch(e){}
+ const R=v.rounds.length,cols=v.rounds.map((r,i)=>({t:RN(i,R),ms:r}));if(v.third)cols.push({t:"Spiel um Platz 3",ms:[v.third],thr:true});
+ const BW=230,BH=58,GX=40,PAD=40,TOP=150,maxM=Math.max(...cols.map(c=>c.ms.length)),colH=maxM*(BH+16);
+ const places=CL.places||[];const W=Math.max(PAD*2+cols.length*BW+(cols.length-1)*GX,760),H=TOP+colH+60+(places.length?120:0)+40;
+ const c=document.createElement("canvas");c.width=W*2;c.height=H*2;const g=c.getContext("2d");g.scale(2,2);
+ g.fillStyle="#12082b";g.fillRect(0,0,W,H);
+ for(let y=0;y<H;y+=24)for(let x=(y/24%2)*24;x<W;x+=48){g.fillStyle="#170d38";g.fillRect(x,y,24,24)}
+ const F=(s)=>`${s}px 'Jersey 10', system-ui, sans-serif`;
+ g.textAlign="center";g.fillStyle="#ffc531";g.font=F(54);g.fillText("STILMITTEL-SLOTS",W/2,64);
+ g.fillStyle="#ffffff";g.font=F(28);g.fillText("Turnier-Übersicht · "+new Date().toLocaleDateString("de-AT"),W/2,102);
+ const ellip=(t,max)=>{t=t||"";while(g.measureText(t).width>max&&t.length>1)t=t.slice(0,-1);return t==""?"":t};
+ cols.forEach((col,ci)=>{const x=PAD+ci*(BW+GX);g.textAlign="center";g.fillStyle=col.thr?"#e0894a":"#ffc531";g.font=F(24);g.fillText(col.t,x+BW/2,TOP-14);
+  const n=col.ms.length,slot=colH/n;
+  col.ms.forEach((m,mi)=>{const y=TOP+slot*mi+(slot-BH)/2;
+   if(ci<v.rounds.length-1&&!col.thr){const nx=x+BW+GX/2,my=y+BH/2,pair=mi%2==0?1:-1;g.strokeStyle="#6d878c";g.lineWidth=3;g.beginPath();g.moveTo(x+BW,my);g.lineTo(nx,my);g.lineTo(nx,my+pair*slot/2);g.lineTo(x+BW+GX,my+pair*slot/2);g.stroke()}
+   g.fillStyle="#0e171b";g.fillRect(x+3,y+4,BW,BH);g.fillStyle="#25343b";g.fillRect(x,y,BW,BH);
+   g.strokeStyle=ci==v.rounds.length-1&&!col.thr?"#ffc531":"#4b6066";g.lineWidth=3;g.strokeRect(x+1.5,y+1.5,BW-3,BH-3);
+   [["a",m.a,m.sa],["b",m.b,m.sb]].forEach(([s,name,sc],k)=>{const ry=y+k*BH/2;const won=m.w==s,lost=m.w&&!won;
+    if(won){g.fillStyle="#1f9d5c";g.fillRect(x+3,ry+(k?0:3),BW-6,BH/2-3)}
+    g.textAlign="left";g.font=F(21);g.fillStyle=lost?"#7d8d91":"#ffffff";g.fillText(ellip(name||(m.ready?"Freilos":"–"),BW-50),x+12,ry+21);
+    if(!m.bye&&m.st!="wait"){g.textAlign="right";g.fillStyle=won?"#ffffff":"#ffc531";g.fillText(String(sc),x+BW-12,ry+21)}});
+  })});
+ if(places.length){const y=TOP+colH+60,cl=["#ffc531","#c9d6df","#e0894a","#8fa3a8"],w=Math.min(200,(W-PAD*2)/places.length-14);let x=W/2-(places.length*(w+14)-14)/2;
+  g.textAlign="center";places.forEach((p,i)=>{g.fillStyle=cl[i];g.fillRect(x,y,w,90);g.fillStyle="#170a2e";g.font=F(34);g.fillText(`${i+1}.`,x+w/2,y+36);g.font=F(22);g.fillText(ellip(p.n,w-16),x+w/2,y+70);x+=w+14})}
+ return c}
+async function saveTourImage(){const btn=$("vsave");btn.disabled=true;const c=await tourImage();btn.disabled=false;if(!c)return;const url=c.toDataURL("image/png");
+ try{const a=document.createElement("a");a.href=url;a.download="Turnier-Uebersicht.png";document.body.append(a);a.click();a.remove()}catch(e){}
+ const o=$("imgview");$("imgprev").src=url;o.hidden=false;beep(900,.08);beep(1200,.1,.08)}
+$("vsave").onclick=saveTourImage;$("imgclose").onclick=()=>{$("imgview").hidden=true};
 
 // ===== Navigation =====
 document.querySelectorAll("input").forEach(i=>i.addEventListener("input",()=>$("err").hidden=true));
