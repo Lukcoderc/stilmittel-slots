@@ -9,5 +9,6 @@ Die Walzen zeigen ein Stilmittel, ein Thema und einen Multiplikator. Wer einen p
 - Spielmodi: Satz bilden, Erkennen oder gemischt
 - Joker-Shop, Alliterations-Jackpot und „Doppelt oder nichts“
 - Zeitlimit, Lernkarten, Bestenliste und Hintergrundmusik
+- Lesemodus mit gut lesbarer Schrift
 - Siegerehrung mit Liste der Stilmittel zum Wiederholen
 - läuft im Browser, am Handy und am Laptop
