@@ -797,6 +797,19 @@ body.read #led{font-family:"Jersey 10",monospace!important}
 .reel.hot .cell.m5{animation:none}
 @media(prefers-reduced-motion:reduce){.reel .cell.m5{animation:none}}
 .reel .cell{overflow-wrap:normal;word-break:keep-all;hyphens:manual}.reel .cell.long{font-size:.8em;line-height:1}
+/* ×5 Mega-Effekt */
+.flash.gold{background:#ffc531}
+.cab.mega{animation:megashake .09s linear 16}
+@keyframes megashake{25%{transform:translate(-5px,2px) rotate(-.6deg)}50%{transform:translate(4px,-3px) rotate(.5deg)}75%{transform:translate(-3px,-2px)}}
+.cab.mega .lights{animation-duration:.07s}
+.cab.mega #led{animation:ledrain .3s steps(3) infinite}
+@keyframes ledrain{0%{color:#ff6a3d}33%{color:#ffe23d;text-shadow:0 0 8px #ffc531,0 0 20px #ffc531}66%{color:#ff4dd2;text-shadow:0 0 8px #ff4dd2,0 0 20px #ff4dd2}}
+.cab.mega::before{content:"";position:absolute;left:50%;top:50%;width:200%;aspect-ratio:1;margin:-100% 0 0 -100%;z-index:-1;background:repeating-conic-gradient(#ffc53166 0 10deg,#0000 10deg 20deg);-webkit-mask:radial-gradient(circle,#000 30%,#0000 68%);mask:radial-gradient(circle,#000 30%,#0000 68%);animation:rays 3s linear infinite;pointer-events:none}
+.reel .cell.m5{animation:m5bg .5s linear infinite,m5pulse .45s ease-in-out infinite alternate}
+@keyframes m5pulse{to{filter:brightness(1.3) saturate(1.3)}}
+.reel .cell.m5::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,#0000 35%,#ffffffcc 50%,#0000 65%) -150% 0/250% 100% no-repeat;animation:shine 1.2s ease-in-out infinite;pointer-events:none}
+@keyframes shine{to{background-position:150% 0}}
+@media(prefers-reduced-motion:reduce){.cab.mega,.cab.mega::before,.reel .cell.m5::after{animation:none}}
 </style>
 </head>
 <body>
@@ -1060,6 +1073,7 @@ function tick(){const c=$("fx"),g=c.getContext("2d");if(c.width!=innerWidth){c.w
   if(p.t=="rg"){const q=1-k,r=8+(p.R-8)*(1-(1-q)*(1-q));g.globalAlpha=k;g.strokeStyle=p.c;g.lineWidth=2+7*k;g.beginPath();g.arc(p.x,p.y,r,0,6.283);g.stroke()}
   else if(p.t=="fw"){p.px=p.x;p.py=p.y;p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.vx*=.965;p.vy*=.965;g.globalAlpha=Math.min(1,k*1.6);g.strokeStyle=p.c;g.lineWidth=3;g.beginPath();g.moveTo(p.px-p.vx*2,p.py-p.vy*2);g.lineTo(p.x,p.y);g.stroke();g.fillStyle="#fff";g.fillRect(p.x-1.5,p.y-1.5,3,3)}
   else if(p.t=="sp"){p.x+=p.vx;p.y+=p.vy;p.vy+=.08;p.vx*=.95;p.vy*=.95;g.globalAlpha=k*(p.l%6<3?1:.45);g.fillStyle=p.c;g.fillRect(p.x,p.y,p.s,p.s)}
+  else if(p.t=="cn"){p.x+=p.vx;p.y+=p.vy;p.vy+=.45;p.vx*=.99;const s=p.s,sq=Math.abs(Math.cos(p.l/5));g.globalAlpha=Math.min(1,k*2);g.fillStyle="#6b3a00";g.fillRect(p.x-s/2*sq-2,p.y-s/2-2,s*sq+4,s+4);g.fillStyle="#ffc823";g.fillRect(p.x-s/2*sq,p.y-s/2,s*sq,s);g.fillStyle="#fff3a8";g.fillRect(p.x-s/2*sq+2,p.y-s/2+2,Math.max(1,s*sq/3),3)}
   else if(p.t=="du"){p.x+=p.vx;p.y+=p.vy;p.vx*=.96;p.s+=.25;g.globalAlpha=k*.7;g.fillStyle=p.c;g.fillRect(p.x-p.s/2,p.y-p.s/2,p.s,p.s)}
   else if(p.t=="sh"){p.x+=p.vx;p.y+=p.vy;p.vy+=.45;p.vx*=.98;p.r+=p.vr;g.globalAlpha=Math.min(1,k*1.5);g.save();g.translate(p.x,p.y);g.rotate(p.r);g.fillStyle=p.c;g.beginPath();g.moveTo(-p.s/2,-p.s/3);g.lineTo(p.s/2,-p.s/2);g.lineTo(p.s/3,p.s/2);g.closePath();g.fill();g.restore()}
   else{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.vx*=.98;g.fillStyle=p.c;g.fillRect(p.x,p.y,p.s,p.s*(.4+Math.abs(Math.sin(p.l/6))))}}
@@ -1117,7 +1131,17 @@ const reels=()=>[...document.querySelectorAll(".reel")];
 function bonus(m){setLed(m>=5?"MEGA ×5!":"BONUS ×3!");const r=reels()[2],b=r.getBoundingClientRect(),x=b.x+b.width/2,y=b.y+b.height/2;r.classList.add("hot");
  const d=document.createElement("div");d.id="banner";d.innerHTML=m>=5?"MEGA<br>×5!":"BONUS<br>×3!";document.body.append(d);gT(()=>d.remove(),1750);
  ring(x,y,"#ffc531",m>=5?280:170);sparks(x,y,m>=5?60:34);quake();(m>=5?[523,659,784,1047,784,1047,1319,1568]:[523,659,784,1047]).forEach((f,i)=>beep(f,.16,i*.09));
- if(m>=5){coins(40);[350,700].forEach(t=>gT(()=>{ring(x,y,"#ff4d5e",240);sparks(x,y,30)},t))}}
+ if(m>=5)mega(x,y)}
+// ×5: Goldblitz, Automat bebt, Lichter rasen, Münzfontäne aus der Schale, Feuerwerk
+function mega(x,y){const cab=document.querySelector(".cab"),cr=cab.getBoundingClientRect(),tr=cab.querySelector(".tray").getBoundingClientRect();
+ const f=document.createElement("div");f.className="flash gold";document.body.append(f);setTimeout(()=>f.remove(),600);
+ cab.classList.remove("mega");cab.offsetWidth;cab.classList.add("mega");gT(()=>cab.classList.remove("mega"),2600);
+ const sweep=[];for(let i=0;i<14;i++)sweep.push(400+i*90);sweep.forEach((fq,i)=>beep(fq,.06,.25+i*.04,"square",.07));
+ [0,350,700,1050].forEach((t,i)=>gT(()=>{ring(x,y,i%2?"#ff4d5e":"#ffc531",260+i*60);sparks(x,y,36)},t));
+ for(let k=0;k<4;k++)gT(()=>{coinFountain(tr.x+tr.width/2,tr.y,14);beep(1200+k*150,.05,0,"square",.05)},200+k*260);
+ [[cr.left,cr.top],[cr.right,cr.top],[cr.left,cr.bottom-40],[cr.right,cr.bottom-40]].forEach(([fx,fy],i)=>gT(()=>firework(fx,fy,["#ffc531","#ff4d5e","#27b8ff","#43e08b"][i]),500+i*280));
+ coins(60);gT(()=>beep(80,.6,0,"sawtooth",.2),0)}
+function coinFountain(x,y,n){if(calm())return;for(let i=0;i<n;i++){const l=60+Math.random()*30;addP({t:"cn",x,y,vx:(Math.random()-.5)*9,vy:-8-Math.random()*9,s:14+Math.random()*6|0,l,m:l})}}
 // ===== Joker, Modi, Zeitlimit =====
 const J=[
  {k:"re",i:"rew",n:"Nochmal drehen",s:"Neu drehen",d:"Neue Aufgabe, gleicher Einsatz",p:3},
@@ -1173,7 +1197,7 @@ function spin(free){
  [type=="erk"?"???":cur.s[0],type=="erk"?"Erkennen":cur.t,"×"+cur.m].forEach((v,i)=>roll(i,v,stop[i]));
  for(let t=0,gap=.06;t<5.4;t+=gap,gap*=1.035)beep(500+Math.random()*350,.03,t);
  let wait=stop[2]+600;
- if(cur.m>=3){gT(()=>bonus(cur.m),stop[2]);wait+=1000}
+ if(cur.m>=3){gT(()=>bonus(cur.m),stop[2]);wait+=cur.m>=5?2000:1000}
  if(cur.allit){const at=stop[2]+(cur.m>=3?1700:150);gT(allit,at);wait=at+1900}
  gT(showTask,wait);
 }
