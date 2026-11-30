@@ -901,7 +901,7 @@ function answer(ok){if(cur.locked)return;cur.locked=true;stopTimer();renderJoker
 function win(){let w=bet*cur.m;if(helped&&!cur.freeHelp)w=Math.ceil(w/2);if(cur.x2)w*=2;if(cur.allit)w*=2;return w}
 function mtext(){let t=String(cur.m);if(helped&&!cur.freeHelp)t+=" ÷2";if(cur.x2)t+=" ×2";if(cur.allit)t+=" ×2";return t}
 function stakes(){$("jw").textContent=`+${win()} Chips`;$("jl").textContent=`−${bet} Chips`}
-function doHelp(free){if(cur.locked||helped)return;helped=true;cur.freeHelp=free;$("help").disabled=true;
+function doHelp(free){if(cur.locked||helped)return;helped=true;cur.freeHelp=free;$("help").disabled=true;$("help").textContent=free?"💡 Gratis-Hilfe benutzt (voller Gewinn)":"Hilfe benutzt (halber Gewinn)";
  if(cur.type=="erk"){shuf([...$("opts").children].filter(b=>b.textContent!=cur.s[0])).slice(0,2).forEach(b=>{b.disabled=true;b.classList.add("gone")})}
  else{$("hint").hidden=false;$("hint").textContent=`💡 Erklärung: ${cur.s[2]}.`}
  stakes();renderJokers()}
