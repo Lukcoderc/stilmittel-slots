@@ -784,18 +784,19 @@ body.fast .lights{animation-duration:.22s}
 body.read #led{font-family:"Jersey 10",monospace!important}
 #betbox{background:var(--panel);border:3px solid #6d878c;border-radius:12px;box-shadow:0 6px 0 var(--edge);padding:16px}
 #betbox .betlabel{margin-top:0}
-/* Farbige Walzenfelder: Hintergrund zeigt Wert bzw. Gruppe */
-.reel .cell{position:relative;box-shadow:inset 0 0 0 2px #f4f1e4,inset 0 0 0 3px #170a2e22}
-.reel .cell.m1{background:#e4e1d6;color:#6b6f7a!important}
-.reel .cell.m2{background:#bfe0ff;color:#0b3d8c!important}
-.reel .cell.m3{background:#b45cf0;color:#fff!important;text-shadow:2px 2px 0 #4a1677}
-.reel .cell.m5{background:repeating-linear-gradient(45deg,#ffc531 0 10px,#ffd95e 10px 20px);color:#c4161c!important;-webkit-text-stroke:5px #fff;paint-order:stroke fill;animation:m5bg 1s linear infinite}
-@keyframes m5bg{to{background-position:28px 0}}
-.reel .cell.gw{background:#c9f2dc}.reel .cell.gg{background:#ffd0d4}.reel .cell.gb{background:#cfe0ff}.reel .cell.gs{background:#e6d4ff}
-.reel .cell.t0{background:#ffd0d4}.reel .cell.t1{background:#cfe0ff}.reel .cell.t2{background:#c9f2dc}.reel .cell.t3{background:#ffe2bd}.reel .cell.t4{background:#e6d4ff}.reel .cell.t5{background:#c6eef2}
-.reel .cell.gw,.reel .cell.gg,.reel .cell.gb,.reel .cell.gs,.reel .cell.th{color:#1a0b3d}
+/* Farbige Walzenfelder: knallige Hintergründe */
+.reel .cell{position:relative;box-shadow:inset 0 0 0 3px #ffffff55,inset 0 -5px 0 #0003;color:#fff!important;font-weight:800;text-shadow:2px 2px 0 #170a2e,-1px -1px 0 #170a2e,1px -1px 0 #170a2e,-1px 1px 0 #170a2e}
+.reel .cell.m1{background:#4b5b63}
+.reel .cell.m2{background:#168fff}
+.reel .cell.m3{background:#b026ff}
+.reel .cell.m5{background:repeating-linear-gradient(45deg,#ffc400 0 12px,#ffe066 12px 24px);color:#ff1f3d!important;-webkit-text-stroke:6px #170a2e;paint-order:stroke fill;text-shadow:none;animation:m5bg .8s linear infinite;box-shadow:inset 0 0 0 4px #fff,inset 0 0 18px #ff8a00}
+@keyframes m5bg{to{background-position:34px 0}}
+.reel .cell.gw{background:#12b863}.reel .cell.gg{background:#ff3b4e}.reel .cell.gb{background:#1f7bff}.reel .cell.gs{background:#9b3cff}
+.reel .cell.t0{background:#ff3b4e}.reel .cell.t1{background:#1f7bff}.reel .cell.t2{background:#12b863}.reel .cell.t3{background:#ff8a00}.reel .cell.t4{background:#9b3cff}.reel .cell.t5{background:#00b3c4}
+.win:after{background:linear-gradient(#170a2ecc,#170a2e00 30%,#170a2e00 70%,#170a2ecc)!important}
 .reel.hot .cell.m5{animation:none}
 @media(prefers-reduced-motion:reduce){.reel .cell.m5{animation:none}}
+.reel .cell{overflow-wrap:normal;word-break:keep-all;hyphens:manual}.reel .cell.long{font-size:.8em;line-height:1}
 </style>
 </head>
 <body>
@@ -1023,13 +1024,14 @@ const mine=()=>!NET||!!(P&&P[turn]&&P[turn].id==NET.me);
 let gen=0;const gT=(f,ms)=>{const g=gen;return setTimeout(()=>{if(g===gen)f()},ms)};
 function draw(){if(!bag.length)bag=[...S];return bag.splice(R()*bag.length|0,1)[0]}
 
-let ac,mute=false;
+let ac,mute=(()=>{try{return localStorage.getItem("stilSound")==="0"}catch(e){return false}})();
 function beep(f,d=.06,t=0,type="square",v=.05){if(mute)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)}catch(e){}}
-$("sound").onclick=()=>{mute=!mute;$("sound").lastChild.textContent="Ton: "+(mute?"aus":"an")};
+$("sound").onclick=()=>{mute=!mute;try{localStorage.setItem("stilSound",mute?"0":"1")}catch(e){}$("sound").lastChild.textContent="Ton: "+(mute?"aus":"an")};
+$("sound").lastChild.textContent="Ton: "+(mute?"aus":"an");
 // Farben auf den Walzen: Multiplikator nach Wert, Stilmittel nach Gruppe, Thema mit eigener Farbe
 const GRP={w:["Alliteration","Anapher","Epipher","Repetitio","Parallelismus","Pleonasmus","Tautologie"],g:["Antithese","Oxymoron","Paradoxon","Chiasmus","Ironie","Litotes"],b:["Metapher","Metonymie","Personifikation","Symbol","Vergleich","Hyperbel","Euphemismus","Onomatopoesie","Neologismus"],s:["Ellipse","Inversion","Parenthese","Hypotaxe","Parataxe","Correctio","Rhetorische Frage","Klimax"]};
 function cellCls(t){const m=/^×(\d)$/.exec(t);if(m)return" m"+m[1];const ti=T.indexOf(t);if(ti>=0)return" th t"+(ti%6);for(const k in GRP)if(GRP[k].includes(t))return" gp g"+k;return""}
-function strip(i,list){$("r"+i).replaceChildren(...list.map(t=>{const d=document.createElement("div");d.className="cell"+cellCls(t);d.textContent=t;return d}))}
+function strip(i,list){$("r"+i).replaceChildren(...list.map(t=>{const d=document.createElement("div");d.className="cell"+cellCls(t)+(t.length>12?" long":"");d.textContent=t;return d}))}
 const pools=[()=>rnd(S)[0],()=>rnd(T),()=>"×"+rnd(M)];
 function idle(){reels().forEach(r=>r.classList.remove("lock","hot","wait"));pools.forEach((f,i)=>{const e=$("r"+i);e.style.transition="none";e.style.transform="";strip(i,[f(),["Dreh","mich","!"][i],f()])})}
 function roll(i,end,ms){const e=$("r"+i),f=pools[i],old=[...e.children].slice(-3).map(c=>c.textContent),n=18+i*18;
@@ -1337,7 +1339,7 @@ $("fback").onclick=()=>show("home");
 addEventListener("keydown",e=>{if($("learn").hidden)return;if(e.key=="ArrowLeft")$("fprev").click();if(e.key=="ArrowRight")$("fnext").click();if(e.key==" "){e.preventDefault();$("flip").click()}});
 
 // ===== Musik =====
-const MUS={on:true,t:0,step:0,iv:0},CH=[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],hz=m=>440*Math.pow(2,(m-69)/12);
+const MUS={on:(()=>{try{return localStorage.getItem("stilMusic")!=="0"}catch(e){return true}})(),t:0,step:0,iv:0},CH=[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],hz=m=>440*Math.pow(2,(m-69)/12);
 function tone(f,at,d,type,v){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,at);g.gain.exponentialRampToValueAtTime(.0008,at+d);o.connect(g).connect(ac.destination);o.start(at);o.stop(at+d+.02)}
 function musTick(){const L=.16;while(MUS.t<ac.currentTime+.3){const st=MUS.step,ch=CH[(st>>3)%4],at=MUS.t;
  if(st%2==0)tone(hz(ch[0]-24),at,L*1.8,"triangle",.09);
@@ -1347,7 +1349,9 @@ function musTick(){const L=.16;while(MUS.t<ac.currentTime+.3){const st=MUS.step,
  MUS.t+=L;MUS.step++}}
 function musStart(){if(!MUS.on||MUS.iv)return;try{ac=ac||new AudioContext();ac.resume();MUS.t=ac.currentTime+.05;MUS.iv=setInterval(musTick,80)}catch(e){}}
 function musStop(){clearInterval(MUS.iv);MUS.iv=0}
-document.querySelectorAll(".musbtn").forEach(b=>b.onclick=()=>{MUS.on=!MUS.on;MUS.on?musStart():musStop();document.querySelectorAll(".musbtn").forEach(x=>x.lastChild.textContent="Musik: "+(MUS.on?"an":"aus"))});
+function musLabels(){document.querySelectorAll(".musbtn").forEach(x=>x.lastChild.textContent="Musik: "+(MUS.on?"an":"aus"))}
+musLabels();
+document.querySelectorAll(".musbtn").forEach(b=>b.onclick=()=>{MUS.on=!MUS.on;try{localStorage.setItem("stilMusic",MUS.on?"1":"0")}catch(e){}MUS.on?musStart():musStop();document.querySelectorAll(".musbtn").forEach(x=>x.lastChild.textContent="Musik: "+(MUS.on?"an":"aus"))});
 document.addEventListener("pointerdown",()=>musStart(),{once:true});
 
 // ===== Einstellungen =====
