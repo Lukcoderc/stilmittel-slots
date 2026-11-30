@@ -411,7 +411,7 @@ body.read :is(.vtitle,.vtitle *,.pblock b){font-family:"Jersey 10",monospace!imp
 <button class="small readbtn" id="readrules">👓 Lesemodus: aus</button>
 <p><b>So wird gespielt</b></p>
 <p><b>Deine Chips sind deine Punkte.</b> Jeder startet mit 20.</p>
-<p>1. Setze 1, 3, 5, 10 oder 20 Chips und dreh.<br>2. <b>Satz-Runde:</b> Bilde einen Satz mit dem Stilmittel zum Thema. Die Mitspieler urteilen.<br>3. <b>Erkennen-Runde:</b> Wähle zum Beispiel das richtige Stilmittel.<br>4. Richtig: Einsatz × Walzenzahl dazu. Falsch: Einsatz weg.<br>5. Hilfe halbiert den Gewinn.</p>
+<p>1. Setze <span id="betstxt">1, 3, 5, 10 oder 20</span> Chips und dreh.<br>2. <b>Satz-Runde:</b> Bilde einen Satz mit dem Stilmittel zum Thema. Die Mitspieler urteilen.<br>3. <b>Erkennen-Runde:</b> Wähle zum Beispiel das richtige Stilmittel.<br>4. Richtig: Einsatz × Walzenzahl dazu. Falsch: Einsatz weg.<br>5. Hilfe halbiert den Gewinn.</p>
 <p>🃏 <b>Joker</b> kaufst du vor dem Drehen im Shop.<br>✨ <b>Alliterations-Jackpot:</b> Beginnen Stilmittel und Thema mit demselben Buchstaben, verdoppelt sich der Gewinn.<br>🎲 Nach einem Gewinn: <b>Doppelt oder nichts</b>.</p>
 <p><b>Ziel:</b> zuerst <span class="goaltxt">100</span> Chips haben oder als Letzter übrig sein.</p>
 </div>
@@ -594,6 +594,7 @@ const J=[
  {k:"th",i:"🎯",n:"Thema tauschen",d:"Neues Thema (nur Satz-Runde)",p:2},
  {k:"hi",i:"💡",n:"Gratis-Hilfe",d:"Hilfe ohne halben Gewinn",p:3},
  {k:"x2",i:"✖2",n:"Doppelter Gewinn",d:"Verdoppelt den Gewinn dieser Runde",p:6}];
+const BETS=[1,3,5,10,20],maxBet=()=>goal<=50?5:20;
 let goal=100,mode="mix",timerOn=true,mist={},rounds=0,winner=null,tId=0;
 const SCREENS=["home","setup","learn","board","game"];
 function show(id){SCREENS.forEach(s=>$(s).hidden=s!=id);scrollTo(0,0)}
@@ -602,7 +603,8 @@ function render(){
  $("players").replaceChildren(...P.map((p,i)=>{const d=document.createElement("div");d.className="p"+(i==turn?" on":"")+(p.c<=0?" out":"");
   const nm=document.createElement("span");nm.className="nm";nm.textContent=p.n;const s=jk(p);if(s){const sm=document.createElement("small");sm.textContent=s;nm.append(sm)}
   const b=document.createElement("b");b.innerHTML=`<i class="gold"></i>${p.c}`;if(i==turn)b.id="score";d.append(nm,b);return d}));
- $("bets").replaceChildren(...[1,3,5,10,20].map(v=>{const b=document.createElement("button");b.className="bet"+(v==bet?" sel":"");b.innerHTML=v+"<small>Chips</small>";b.disabled=v>P[turn].c;b.onclick=()=>{bet=v;beep(300+v*60,.08);render()};return b}));
+ if(bet>maxBet())bet=1;
+ $("bets").replaceChildren(...BETS.filter(v=>v<=maxBet()).map(v=>{const b=document.createElement("button");b.className="bet"+(v==bet?" sel":"");b.innerHTML=v+"<small>Chips</small>";b.disabled=v>P[turn].c;b.onclick=()=>{bet=v;beep(300+v*60,.08);render()};return b}));
  $("pw").textContent=`+${bet} bis +${bet*5}`;$("pl").textContent=`−${bet} Chips`;
 }
 function ready(){if(bet>P[turn].c)bet=1;$("betbox").hidden=false;$("judge").hidden=$("result").hidden=true;render()}
@@ -611,7 +613,7 @@ function banner(html){const d=document.createElement("div");d.className="banner"
 function shakeCab(){const c=document.querySelector(".cab");c.classList.remove("shake");c.offsetWidth;c.classList.add("shake")}
 
 $("modes").onclick=e=>{const b=e.target.closest("button");if(!b)return;mode=b.dataset.m;$("modes").querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x==b));beep(500,.06)};
-$("goals").onclick=e=>{const b=e.target.closest("button");if(!b)return;goal=+b.dataset.g;$("goals").querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x==b));document.querySelectorAll(".goaltxt").forEach(s=>s.textContent=goal);beep(400+goal*2,.06)};
+$("goals").onclick=e=>{const b=e.target.closest("button");if(!b)return;goal=+b.dataset.g;$("goals").querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x==b));document.querySelectorAll(".goaltxt").forEach(s=>s.textContent=goal);const ok=BETS.filter(v=>v<=maxBet());$("betstxt").textContent=ok.slice(0,-1).join(", ")+" oder "+ok.at(-1);beep(400+goal*2,.06)};
 $("timerbtn").onclick=()=>{timerOn=!timerOn;$("timerbtn").classList.toggle("on",timerOn);$("timerbtn").textContent="⏱ Zeitlimit: "+(timerOn?"an":"aus");beep(500,.06)};
 
 $("start").onclick=()=>{
