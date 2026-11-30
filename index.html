@@ -507,6 +507,16 @@ body:has(#tour:not([hidden])) .logo,body:has(#duel:not([hidden])) .logo{width:mi
 .bracket.b16 .bcol{flex-basis:170px;min-width:170px}
 @media(min-width:900px){body:has(#tour:not([hidden])) #tour .modetitle{display:none}}
 #omus{align-self:center;padding:8px 18px;background:var(--edge)}
+/* Turnier: längeres Rad und Wiederholung */
+.repeat{position:fixed;inset:0;z-index:13;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;pointer-events:none;background:#0a041899;animation:rpbg 2.6s forwards}
+@keyframes rpbg{0%{opacity:0}10%,80%{opacity:1}100%{opacity:0}}
+.rp-ic{font-size:5rem;line-height:1;animation:rpspin 1.3s cubic-bezier(.4,0,.2,1) 2}
+@keyframes rpspin{from{transform:rotate(0)}to{transform:rotate(-720deg)}}
+.rp-t{font-size:clamp(3rem,14vw,5.5rem);line-height:1;color:var(--bulb);-webkit-text-stroke:8px #170a2e;paint-order:stroke fill;text-shadow:0 6px 0 #170a2e;animation:slam .5s cubic-bezier(.2,1.8,.4,1) both,wob .4s .5s ease-in-out infinite alternate}
+.rp-s{font-size:1.6rem;color:#fff;background:var(--red);padding:4px 14px;border-radius:10px;border:3px solid #fff;animation:fadeup .4s .3s both}
+#dq.rewind{animation:rewind 1.3s ease-in-out}
+@keyframes rewind{30%{transform:rotateX(70deg) scale(.9);opacity:.3}60%{transform:rotateX(-20deg)}100%{transform:none}}
+body.read .rp-t{font-family:"Jersey 10",monospace!important}
 </style>
 </head>
 <body>
@@ -1230,13 +1240,13 @@ function matchQ(m){if(m.st!="play")return;m.qn++;const qt=Math.random()*QT.lengt
  const opts=[s];let g=0;while(opts.length<4&&g++<300){const x=hrnd(S);if(!opts.includes(x))opts.push(x)}hshuf(opts);
  m.q={k:Math.random().toString(36).slice(2,8),qt,prompt:T_.p(s),text:T_.t(s),opts:opts.map(T_.o),correct:opts.indexOf(s),long:T_.long,wrong:{},sol:`${s[0]}: ${s[2]}. Beispiel: ${s[1]}`};
  m.phase="spin";m.last=null;duelSend(m);bcastTour();
- setTimeout(()=>{if(m.st!="play")return;m.phase="ask";m.deadline=Date.now()+25000*TS();duelSend(m);m.timer=setTimeout(()=>qEnd(m,null,"time"),25000*TS())},2800*TS())}
+ setTimeout(()=>{if(m.st!="play")return;m.phase="ask";m.deadline=Date.now()+25000*TS();duelSend(m);m.timer=setTimeout(()=>qEnd(m,null,"time"),25000*TS())},5000*TS())}
 function tourAns(from,msg){if(!TOUR)return;const m=allMatches().find(x=>x.id==msg.m);if(!m||m.st!="play"||m.phase!="ask"||!m.q||m.q.k!==msg.k)return;
  const sd=m.a&&m.a.id==from?"a":m.b&&m.b.id==from?"b":null;if(!sd||m.q.wrong[sd]!=null)return;const n=msg.n|0;
  if(n===m.q.correct)return qEnd(m,sd,"right");
  m.q.wrong[sd]=n;if(m.q.wrong[other(sd)]!=null)qEnd(m,null,"bothwrong");else duelSend(m)}
 function qEnd(m,winSide,why){if(m.phase!="ask")return;clearTimeout(m.timer);m.phase="result";m.last={win:winSide,why};if(winSide)m["s"+winSide]++;duelSend(m);bcastTour();
- setTimeout(()=>{if(m.st!="play")return;if(m.sa>=2||m.sb>=2)matchDone(m,m.sa>=2?"a":"b");else matchQ(m)},2800*TS())}
+ setTimeout(()=>{if(m.st!="play")return;if(m.sa>=2||m.sb>=2)matchDone(m,m.sa>=2?"a":"b");else matchQ(m)},(winSide?2800:3400)*TS())}
 function matchDone(m,w){clearTimeout(m.timer);m.st="done";m.w=w;m.phase="done";duelSend(m);tourTick()}
 function allMatches(){return TOUR?TOUR.rounds.flat().concat(TOUR.third?[TOUR.third]:[]):[]}
 function duelSend(m){[["a",m.a],["b",m.b]].forEach(([sd,p])=>{if(!p||p.gone)return;const op=side(m,other(sd)),q=m.q;
@@ -1301,11 +1311,16 @@ function duelMsg(d){if(d.phase=="done"){duelDone(d);return}
   const t={me:"🎉 Punkt für dich! Du warst am schnellsten.",op:"😬 Dein Gegner war schneller.",bothwrong:"Beide falsch – es gibt eine neue Frage.",time:"⏱ Zeit um – es gibt eine neue Frage."}[d.res]||"";
   $("dmsg").textContent=t;$("dsol").hidden=false;$("dsol").textContent=d.q.sol;
   if(CL.phase!="res:"+d.q.k){CL.phase="res:"+d.q.k;if(d.res=="me"){[523,659,784,1047].forEach((f,i)=>beep(f,.15,i*.08));const r=$("dms").getBoundingClientRect();burst(r.x+r.width/2,r.y+r.height/2,60);coins(12);bumpEl($("dms"))}
-   else if(d.res=="op"){beep(220,.25,0,"sawtooth",.1);bumpEl($("dos"))}else beep(330,.2,0,"triangle",.1)}}
+   else if(d.res=="op"){beep(220,.25,0,"sawtooth",.1);bumpEl($("dos"))}else repeatFx(d.res)}}
  else $("dsol").hidden=true}
-function spinType(qt){const e=$("dr"),names=QT.map(x=>x.n),list=[];for(let i=0;i<16;i++)list.push(names[i%4]);list.push(names[(qt+3)%4],names[qt],names[(qt+1)%4]);
+function repeatFx(why){const o=document.createElement("div");o.className="repeat";
+ o.innerHTML='<div class="rp-ic">🔄</div><div class="rp-t">NEUE FRAGE!</div><div class="rp-s"></div>';o.querySelector(".rp-s").textContent=why=="time"?"⏱ Die Zeit ist um":"✘ Beide lagen falsch";document.body.append(o);
+ shakeEl($("dq"));$("dq").classList.add("rewind");setTimeout(()=>$("dq").classList.remove("rewind"),1400);
+ for(let i=0;i<10;i++)beep(900-i*60,.05,i*.05,"square",.05);for(let i=0;i<10;i++)beep(300+i*70,.05,.6+i*.04,"square",.05);
+ setTimeout(()=>o.remove(),2600)}
+function spinType(qt){const e=$("dr"),names=QT.map(x=>x.n),list=[];for(let i=0;i<32;i++)list.push(names[i%4]);list.push(names[(qt+3)%4],names[qt],names[(qt+1)%4]);
  e.replaceChildren(...list.map(t=>{const c=document.createElement("div");c.className="cell";c.textContent=t;return c}));const h=parseFloat(getComputedStyle(e.firstChild).height);
- e.style.transition="none";e.style.transform="translateY(0)";e.offsetHeight;const ms=2300*TS();e.style.transition=`transform ${ms}ms cubic-bezier(.2,.55,.25,1.04)`;e.style.transform=`translateY(${-(list.length-3)*h}px)`;
+ e.style.transition="none";e.style.transform="translateY(0)";e.offsetHeight;const ms=4300*TS();e.style.transition=`transform ${ms}ms cubic-bezier(.15,.5,.2,1.03)`;e.style.transform=`translateY(${-(list.length-3)*h}px)`;
  for(let t=0,gap=.06;t<ms/1000-.1;t+=gap,gap*=1.05)beep(500+Math.random()*300,.03,t);
  setTimeout(()=>{beep(200,.25,0,"triangle",.3);const r=e.parentNode.getBoundingClientRect();burst(r.x+r.width/2,r.y+r.height/2,30)},ms)}
 function dTimer(left){clearInterval(CL.tid);const bx=$("dtimer"),end=Date.now()+left,max=25000*TS();let last=99;
