@@ -1,5 +1,7 @@
 # Stilmittel-Slots
 
+**▶ Jetzt spielen: https://lukcoderc.github.io/stilmittel-slots/**
+
 Lernspiel zu rhetorischen Stilmitteln im Stil einer Slot Machine.
 
 Die Walzen zeigen ein Stilmittel, ein Thema und einen Multiplikator. Wer einen passenden Satz bildet, gewinnt Chips. Gewonnen hat, wer zuerst das gewählte Ziel erreicht (50, 100, 150 oder 200 Chips).
