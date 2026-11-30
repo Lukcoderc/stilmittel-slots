@@ -784,17 +784,17 @@ body.fast .lights{animation-duration:.22s}
 body.read #led{font-family:"Jersey 10",monospace!important}
 #betbox{background:var(--panel);border:3px solid #6d878c;border-radius:12px;box-shadow:0 6px 0 var(--edge);padding:16px}
 #betbox .betlabel{margin-top:0}
-/* Farbige Walzenfelder */
-.reel .cell.m1{color:#8a8f9a!important}
-.reel .cell.m2{color:#1d6fe0!important}
-.reel .cell.m3{color:#a020c8!important;background:linear-gradient(90deg,#0000,#d9a8ff66,#0000)}
-.reel .cell.m5{color:#ffd23f!important;-webkit-text-stroke:6px #8a1f30;paint-order:stroke fill;background:radial-gradient(ellipse at center,#ff4d5e88,#0000 70%);animation:m5glow .8s ease-in-out infinite alternate}
-@keyframes m5glow{to{filter:brightness(1.25) drop-shadow(0 0 6px #ffc531)}}
-.reel .cell.gw{color:#0b7a50}.reel .cell.gg{color:#c4161c}.reel .cell.gb{color:#1b55c4}.reel .cell.gs{color:#7a2ab8}
-.reel .cell.th{position:relative}
-.reel .cell.t0{color:#c4161c}.reel .cell.t1{color:#1b55c4}.reel .cell.t2{color:#0b7a50}.reel .cell.t3{color:#b85c00}.reel .cell.t4{color:#7a2ab8}.reel .cell.t5{color:#0b7d8c}
-.reel .cell{position:relative}
-.reel.hot .cell.m5,.reel.hot .cell.m3{animation:none}
+/* Farbige Walzenfelder: Hintergrund zeigt Wert bzw. Gruppe */
+.reel .cell{position:relative;box-shadow:inset 0 0 0 2px #f4f1e4,inset 0 0 0 3px #170a2e22}
+.reel .cell.m1{background:#e4e1d6;color:#6b6f7a!important}
+.reel .cell.m2{background:#bfe0ff;color:#0b3d8c!important}
+.reel .cell.m3{background:#b45cf0;color:#fff!important;text-shadow:2px 2px 0 #4a1677}
+.reel .cell.m5{background:repeating-linear-gradient(45deg,#ffc531 0 10px,#ffd95e 10px 20px);color:#c4161c!important;-webkit-text-stroke:5px #fff;paint-order:stroke fill;animation:m5bg 1s linear infinite}
+@keyframes m5bg{to{background-position:28px 0}}
+.reel .cell.gw{background:#c9f2dc}.reel .cell.gg{background:#ffd0d4}.reel .cell.gb{background:#cfe0ff}.reel .cell.gs{background:#e6d4ff}
+.reel .cell.t0{background:#ffd0d4}.reel .cell.t1{background:#cfe0ff}.reel .cell.t2{background:#c9f2dc}.reel .cell.t3{background:#ffe2bd}.reel .cell.t4{background:#e6d4ff}.reel .cell.t5{background:#c6eef2}
+.reel .cell.gw,.reel .cell.gg,.reel .cell.gb,.reel .cell.gs,.reel .cell.th{color:#1a0b3d}
+.reel.hot .cell.m5{animation:none}
 @media(prefers-reduced-motion:reduce){.reel .cell.m5{animation:none}}
 </style>
 </head>
