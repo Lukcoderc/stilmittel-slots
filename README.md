@@ -6,4 +6,8 @@ Die Walzen zeigen ein Stilmittel, ein Thema und einen Multiplikator. Wer einen p
 
 - 1 bis 4 Spieler
 - 30 Stilmittel mit Definition und Beispiel
+- Spielmodi: Satz bilden, Erkennen oder gemischt
+- Joker-Shop, Alliterations-Jackpot und „Doppelt oder nichts“
+- Zeitlimit, Lernkarten, Bestenliste und Hintergrundmusik
+- Siegerehrung mit Liste der Stilmittel zum Wiederholen
 - läuft im Browser, am Handy und am Laptop
