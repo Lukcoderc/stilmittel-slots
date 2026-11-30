@@ -286,6 +286,16 @@ body:has(#learn:not([hidden])) main,body:has(#board:not([hidden])) main{min-heig
  #setup:not([hidden]){padding:22px!important}
  #setup .toggle,#setup .seg{margin-top:6px}
 }
+/* Spielerwechsel */
+#turn{position:fixed;inset:0;z-index:12;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#07141699;cursor:pointer;animation:tfade 1.65s forwards}
+#turn .tc{min-width:min(420px,86vw);padding:18px 30px;background:var(--panel);border:5px solid var(--c);border-radius:18px;box-shadow:0 0 0 4px #170a2e,0 12px 0 4px #0009;text-align:center;animation:tslide 1.65s cubic-bezier(.2,.8,.3,1) forwards}
+#turn small{display:block;font-size:1.5rem;color:#d8e6ff}
+#turn b{display:block;font-weight:400;font-size:clamp(3.2rem,16vw,6.5rem);line-height:1.05;color:var(--c);-webkit-text-stroke:8px #170a2e;paint-order:stroke fill;text-shadow:0 6px 0 #170a2e;overflow-wrap:anywhere;animation:wob .4s ease-in-out infinite alternate}
+#turn span{display:flex;gap:8px;justify-content:center;align-items:center;font-size:1.7rem;color:var(--bulb);margin-top:6px}
+@keyframes tslide{0%{transform:translateX(120vw) rotate(14deg)}24%{transform:translateX(-24px) rotate(-3deg)}32%,76%{transform:none}100%{transform:translateX(-120vw) rotate(-14deg)}}
+@keyframes tfade{0%,82%{opacity:1}100%{opacity:0}}
+#players .p.pop{animation:ppop .55s cubic-bezier(.2,1.6,.4,1)!important}
+@keyframes ppop{40%{transform:scale(1.13) rotate(-2deg)}}
 </style>
 </head>
 <body>
@@ -681,7 +691,16 @@ $("play").onclick=()=>{[392,523,659,784].forEach((f,i)=>beep(f,.14,i*.07));burst
 $("back").onclick=()=>{$("err").hidden=true;show("home")};
 function reset(){stopTimer();$("shop").hidden=true;show("setup")}
 $("reset").onclick=reset;
-$("next").onclick=()=>{if(over)return showVictory();do turn=(turn+1)%P.length;while(P[turn].c<=0);ready()};
+$("next").onclick=()=>{if(over)return showVictory();const prev=turn;do turn=(turn+1)%P.length;while(P[turn].c<=0);ready();if(turn!=prev)turnIntro()};
+// Animation beim Spielerwechsel
+const PC=["var(--l4)","var(--l0)","var(--l3)","var(--l2)"];
+function turnIntro(){const p=P[turn];$("turn")&&$("turn").remove();const d=document.createElement("div");d.id="turn";
+ d.innerHTML=`<div class="tc" style="--c:${PC[turn]}"><small>Jetzt ist dran:</small><b></b><span><i class="gold"></i></span></div>`;
+ d.querySelector("b").textContent=p.n;d.querySelector("span").append(p.c+" Chips");document.body.append(d);
+ for(let i=0;i<10;i++)beep(300+i*70,.03,i*.025,"triangle",.07);
+ setTimeout(()=>{beep(660,.1);beep(880,.15,.08);burst(innerWidth/2,innerHeight/2,50);const c=$("players").children[turn];c&&c.classList.add("pop")},380);
+ setTimeout(()=>beep(500,.05,0,"triangle",.05),1300);
+ d.onclick=()=>d.remove();setTimeout(()=>d.remove(),1650)}
 
 // Pixel-Rautenmuster (Casino-Teppich) (WebGL), Fallback: CSS-Hintergrund
 (()=>{const cv=document.getElementById("bgfx"),gl=cv.getContext("webgl",{antialias:false,alpha:false});if(!gl){cv.remove();return}
