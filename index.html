@@ -739,6 +739,52 @@ body.read .tq-big{font-family:"Jersey 10",monospace!important}
 body.read .tq-th{font-family:"Jersey 10",monospace!important}
 body.read .tool{font-size:.92rem!important}
 .tools{align-items:center}.tool{height:38px!important;min-height:0!important;flex:0 0 auto!important}
+/* ===== Neuer Spielautomat ===== */
+.cab{position:relative;padding:12px 12px 0!important;border-radius:22px 22px 12px 12px!important;background:linear-gradient(#e0303f,#a3111d)!important;border:4px solid #170a2e!important;box-shadow:inset 0 6px 0 #ff7a85,inset 0 -6px 0 #6d0a14,0 0 0 4px #ffc531,0 12px 0 4px #6d0a14,0 22px 34px #000a!important}
+.lights{height:14px;margin:0 6px 10px;border-radius:7px;background:#170a2e;background-image:radial-gradient(circle at 10px 7px,#fff6c2 0 3px,#ffc531 3.5px 5px,transparent 5.5px),radial-gradient(circle at 10px 7px,#ff9a1f 0 2px,#8a3a00 2.5px 5px,transparent 5.5px);background-size:40px 14px,40px 14px;background-position:0 0,20px 0;animation:chase 1s steps(1) infinite}
+.lights.bot{margin:10px 6px 0}
+@keyframes chase{50%{background-position:20px 0,0 0}}
+body.fast .lights{animation-duration:.22s}
+.mled{position:relative;margin:0 2px 10px;padding:6px 10px;border-radius:8px;background:#1a0306;border:3px solid #170a2e;box-shadow:inset 0 0 14px #000;text-align:center;overflow:hidden}
+.mled::after{content:"";position:absolute;inset:0;background:radial-gradient(#0000 55%,#1a0306 60%) 0 0/4px 4px;pointer-events:none}
+#led{display:block;font-size:clamp(1.4rem,5.5vw,2rem);line-height:1.1;letter-spacing:.14em;color:#ff6a3d;text-shadow:0 0 6px #ff3b1f,0 0 16px #ff3b1f99;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mled.blink #led{animation:ledin .5s steps(4)}
+@keyframes ledin{0%,50%{opacity:0}25%,75%{opacity:1}}
+.machine{background:#170a2e!important;border-radius:12px!important;padding:8px 22px 8px!important;box-shadow:inset 0 0 0 3px #3a2050,inset 0 8px 18px #0008;gap:8px!important}
+.reel{position:relative;display:flex;flex-direction:column-reverse}
+.reel small{margin-top:6px;padding:2px 0;border-radius:6px;background:#2a1640;color:var(--bulb)!important;font-size:1.05rem!important;text-align:center}
+.win{border:3px solid #0b0516;border-radius:8px!important;box-shadow:inset 0 0 0 2px #fff6}
+.win:after{background:linear-gradient(#170a2ee6,#170a2e00 33%,#170a2e00 67%,#170a2ee6)!important}
+.reel:first-child::before,.reel:last-child::after{content:"";position:absolute;top:calc(var(--cell,60px)*1.5 - 10px);width:14px;height:20px;background:var(--bulb);filter:drop-shadow(0 0 4px #ffc531);z-index:2}
+.reel:first-child::before{left:-19px;clip-path:polygon(0 0,100% 50%,0 100%)}
+.reel:last-child::after{right:-19px;clip-path:polygon(100% 0,0 50%,100% 100%)}
+.tray{height:18px;margin:10px 26% 0;border-radius:10px 10px 0 0;background:#170a2e;box-shadow:inset 0 5px 0 #000,0 -2px 0 #ffc531}
+.lever{display:none}
+@media(min-width:900px){
+ #game>.cab{margin-right:46px}
+ .lever{display:block;position:absolute;right:-50px;top:34%;width:40px;height:150px;pointer-events:none}
+ .lbase{position:absolute;left:4px;bottom:0;width:28px;height:44px;border-radius:6px;background:linear-gradient(90deg,#69738f,#d9def0,#69738f);border:3px solid #170a2e}
+ .stick{position:absolute;left:14px;bottom:30px;width:9px;height:100px;background:linear-gradient(90deg,#69738f,#fff,#69738f);border:2px solid #170a2e;border-radius:4px;transform-origin:50% 100%}
+ .knob{position:absolute;top:-26px;left:50%;width:32px;height:32px;margin-left:-16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb3aa,#e0303f 55%,#8a1f30);border:3px solid #170a2e}
+ .cab.pull .stick{animation:pull .7s cubic-bezier(.3,1.4,.5,1)}
+ @keyframes pull{35%{transform:scaleY(-.55)}}
+}
+/* Spielerkarten */
+#players .p{position:relative}
+#players .p.on::before{content:"AM ZUG";position:absolute;top:-11px;left:50%;transform:translateX(-50%);padding:0 8px;border-radius:6px;background:var(--bulb);color:#170a2e;font-size:.85rem;line-height:1.5;border:2px solid #170a2e;white-space:nowrap}
+@media(min-width:900px){#players .p.on::before{left:auto;right:10px;transform:none}}
+/* Einsatz-Feld */
+#betbox .stakes{display:flex;justify-content:center;gap:16px;margin:0 0 4px}
+#betbox .stakes div{flex:none;border:0!important;background:none;padding:0;font-size:1.15rem;color:#b9d2d5}
+#betbox .stakes b{display:inline;font-size:1.35rem;margin-left:4px}
+#betbox .stakes .gain b{color:var(--mint)}#betbox .stakes .loss b{color:#ff8591}
+/* Ergebnis */
+#result #msg{font-size:1.8rem;text-align:center}
+#result #sol{margin-top:10px;padding:10px 12px;border-radius:10px;background:#f4f1e4;color:#170a2e;font:700 1.25rem/1.25 "Barlow Condensed",sans-serif;border:3px solid #170a2e}
+@media(max-width:899px){body:has(#game:not([hidden])) .logo{width:min(250px,64vw)}}
+body.read #led{font-family:"Jersey 10",monospace!important}
+#betbox{background:var(--panel);border:3px solid #6d878c;border-radius:12px;box-shadow:0 6px 0 var(--edge);padding:16px}
+#betbox .betlabel{margin-top:0}
 </style>
 </head>
 <body>
@@ -886,7 +932,7 @@ body.read .tool{font-size:.92rem!important}
 
 <section id="game" hidden style="display:flex;flex-direction:column;gap:14px">
 <div id="players"></div>
-<div class="cab"><div class="machine"><div class="reel"><small>Stilmittel</small><div class="win"><div id="r0"></div></div></div><div class="reel"><small>Thema</small><div class="win"><div id="r1"></div></div></div><div class="reel"><small>Gewinn</small><div class="win"><div id="r2"></div></div></div></div></div>
+<div class="cab"><div class="lights"></div><div class="mled"><span id="led">EINSATZ WÄHLEN</span></div><div class="machine"><div class="reel"><small>Stilmittel</small><div class="win"><div id="r0"></div></div></div><div class="reel"><small>Thema</small><div class="win"><div id="r1"></div></div></div><div class="reel"><small>Gewinn</small><div class="win"><div id="r2"></div></div></div></div><div class="lights bot"></div><div class="tray"></div><div class="lever" aria-hidden="true"><div class="stick"><i class="knob"></i></div><i class="lbase"></i></div></div>
 <div id="betbox">
 <p class="betlabel">Wie viele Chips setzt du?<small>Ziel: <span class="goaltxt">100</span> Chips sammeln</small></p>
 <div id="bets"></div>
@@ -1050,7 +1096,7 @@ $("pop").onclick=closePop;
 function fitLogo(){const box=document.querySelector(".logo");[["w1",.94],["w2",.82]].forEach(([c,f])=>{const e=box.querySelector("."+c);e.style.fontSize="100px";e.style.fontSize=Math.min(100*box.clientWidth*f/e.offsetWidth,c=="w1"?150:190)+"px"})}
 fitLogo();new ResizeObserver(fitLogo).observe(document.querySelector(".logo"));document.fonts.ready.then(fitLogo);document.fonts.addEventListener("loadingdone",fitLogo);addEventListener("resize",fitLogo);
 const reels=()=>[...document.querySelectorAll(".reel")];
-function bonus(m){const r=reels()[2],b=r.getBoundingClientRect(),x=b.x+b.width/2,y=b.y+b.height/2;r.classList.add("hot");
+function bonus(m){setLed(m>=5?"MEGA ×5!":"BONUS ×3!");const r=reels()[2],b=r.getBoundingClientRect(),x=b.x+b.width/2,y=b.y+b.height/2;r.classList.add("hot");
  const d=document.createElement("div");d.id="banner";d.innerHTML=m>=5?"MEGA<br>×5!":"BONUS<br>×3!";document.body.append(d);setTimeout(()=>d.remove(),1750);
  ring(x,y,"#ffc531",m>=5?280:170);sparks(x,y,m>=5?60:34);quake();(m>=5?[523,659,784,1047,784,1047,1319,1568]:[523,659,784,1047]).forEach((f,i)=>beep(f,.16,i*.09));
  if(m>=5){coins(40);[350,700].forEach(t=>setTimeout(()=>{ring(x,y,"#ff4d5e",240);sparks(x,y,30)},t))}}
@@ -1075,7 +1121,9 @@ function render(){
  const my=mine();$("waitmsg").hidden=my;$("waitmsg").textContent=`${P[turn].n} ist dran …`;$("spin").hidden=$("shopbtn").hidden=!my;
  $("reset").lastChild.textContent=NET?"Spiel verlassen":"Neues Spiel";
 }
-function ready(){if(bet>P[turn].c)bet=1;$("betbox").hidden=false;$("judge").hidden=$("result").hidden=true;render()}
+function setLed(t){const e=$("led");if(!e)return;e.textContent=t;const m=e.parentNode;m.classList.remove("blink");m.offsetWidth;m.classList.add("blink")}
+function pullLever(){const c=document.querySelector(".cab");c.classList.remove("pull");c.offsetWidth;c.classList.add("pull")}
+function ready(){setLed(mine()?"EINSATZ WÄHLEN":P[turn].n.replace(/^\S+\s/,"").toUpperCase()+" IST DRAN");if(bet>P[turn].c)bet=1;$("betbox").hidden=false;$("judge").hidden=$("result").hidden=true;render()}
 const miss=n=>mist[n]=(mist[n]||0)+1;
 function banner(html){const d=document.createElement("div");d.className="banner";d.innerHTML=html;document.body.append(d);setTimeout(()=>d.remove(),1750)}
 function shakeCab(){const c=document.querySelector(".cab");c.classList.remove("shake");c.offsetWidth;c.classList.add("shake")}
@@ -1102,7 +1150,7 @@ function spin(free){
  const type=mode=="mix"?(R()<.5?"satz":"erk"):mode;
  cur={s:draw(),t:rp(T),m:rp(M),type,x2:keepX2,freeHelp:false,locked:true};helped=false;
  cur.allit=type=="satz"&&cur.s[0][0].toUpperCase()==cur.t[0].toUpperCase();cur.names=optNames(cur.s);
- document.body.classList.add("fast");
+ document.body.classList.add("fast");setLed("VIEL GLÜCK …");pullLever();
  const stop=[2200,3800,5600];
  [type=="erk"?"???":cur.s[0],type=="erk"?"Erkennen":cur.t,"×"+cur.m].forEach((v,i)=>roll(i,v,stop[i]));
  for(let t=0,gap=.06;t<5.4;t+=gap,gap*=1.035)beep(500+Math.random()*350,.03,t);
@@ -1112,7 +1160,7 @@ function spin(free){
  setTimeout(showTask,wait);
 }
 $("spin").onclick=()=>{if(mine()&&!spinning)act("spin")};
-function allit(){const r=reels();r[0].classList.add("hot");r[1].classList.add("hot");banner("ALLITERATION!<br>Gewinn ×2");
+function allit(){setLed("ALLITERATION ×2!");const r=reels();r[0].classList.add("hot");r[1].classList.add("hot");banner("ALLITERATION!<br>Gewinn ×2");
  [0,1].forEach(i=>{const b=r[i].getBoundingClientRect();ring(b.x+b.width/2,b.y+b.height/2,"#ffc531",200);sparks(b.x+b.width/2,b.y+b.height/2,40)});coins(30);quake();
  [659,784,988,1319,988,1319,1568].forEach((f,i)=>beep(f,.15,i*.08))}
 
@@ -1120,7 +1168,7 @@ function allit(){const r=reels();r[0].classList.add("hot");r[1].classList.add("h
 function showTask(){
  document.body.classList.remove("fast","quake");
  $("spin").disabled=$("reset").disabled=$("shopbtn").disabled=false;
- $("betbox").hidden=true;$("judge").hidden=false;$("hint").hidden=true;cur.locked=false;spinning=false;$("votes").hidden=true;
+ $("betbox").hidden=true;$("judge").hidden=false;$("hint").hidden=true;cur.locked=false;spinning=false;setLed(cur.type=="erk"?"WAS IST DAS?":"SATZ BILDEN!");$("votes").hidden=true;
  const erk=cur.type=="erk",p=P[turn];
  setTask();
  $("example").hidden=!erk;$("example").textContent=cur.s[1];
@@ -1193,11 +1241,11 @@ function timeUp(){if(cur.locked)return;cur.locked=true;banner("ZEIT UM!");beep(1
 const fxMine=()=>!NET||mine();
 function toast(ok,t){document.querySelectorAll(".toast").forEach(x=>x.remove());const d=document.createElement("div");d.className="toast "+(ok?"good":"bad");d.textContent=t;document.body.append(d);beep(ok?660:220,.1,0,"triangle",.06);setTimeout(()=>d.remove(),2600)}
 function judge(ok){stopTimer();cur.locked=true;rounds++;
- const p=P[turn],w=win(),old=p.c;
+ const p=P[turn],w=win(),old=p.c;setLed(ok?"GEWONNEN +"+w:"LEIDER FALSCH");
  if(ok){p.c+=w;if(fxMine())celebrate(w,old,p.c,[bet,mtext()]);else toast(true,`${p.n}: richtig! +${w} Chips`)}
  else{p.c-=bet;miss(cur.s[0]);if(fxMine()){shakeCab();lose(old,p.c)}else toast(false,`${p.n}: falsch. −${bet} Chips`)}
  streak[turn]=ok?(streak[turn]||0)+1:0;cur.won=ok?w:0;
- $("msg").textContent=ok?`${p.n} gewinnt ${w} Chips!`:`${p.n} verliert ${bet} Chips.`;
+ $("msg").textContent=ok?`${p.n} gewinnt ${w} Chip${w==1?"":"s"}!`:`${p.n} verliert ${bet} Chip${bet==1?"":"s"}.`;
  $("sol").textContent=`${cur.s[0]}: ${cur.s[2]}. Beispiel: ${cur.s[1]}`;
  $("judge").hidden=true;$("result").hidden=false;$("riskbox").hidden=true;
  finish(ok&&p.c<goal);
