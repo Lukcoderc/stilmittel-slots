@@ -206,6 +206,20 @@ body{overflow-x:hidden}
 }
 /* Rauten-Hintergrund */
 #bgfx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;image-rendering:pixelated;display:block}
+/* Laptop: Spiel-Layout mit Seitenleiste */
+@media(min-width:900px){
+ body:has(#game:not([hidden])) main{display:grid;grid-template-columns:260px minmax(0,1.45fr) minmax(330px,1fr);grid-template-rows:auto 1fr auto;gap:16px 30px;max-width:1440px;height:calc(100vh - 32px);min-height:0;align-items:center}
+ body:has(#game:not([hidden])) main:before{content:"";grid-column:1;grid-row:1/4;align-self:stretch;margin:-12px;background:#0b1418d9;border:3px solid #4b6066;border-radius:16px;box-shadow:0 6px 0 var(--edge)}
+ #game:not([hidden]){display:contents!important}
+ body:has(#game:not([hidden])) .logo{grid-column:1;grid-row:1;width:100%!important;align-self:start;padding:4px 0 0}
+ #players{grid-column:1!important;grid-row:2;flex-direction:column;flex-wrap:nowrap;align-self:start;justify-content:flex-start!important}
+ #players .p{max-width:none;min-width:0;flex:none;display:flex;justify-content:space-between;align-items:center;text-align:left;padding:8px 14px;animation:none}
+ #players .p b{font-size:2.1rem}
+ #game>.row{grid-column:1!important;grid-row:3;max-width:none!important;width:100%;flex-direction:column;gap:8px;align-self:end}
+ #game>.cab{grid-column:2!important;grid-row:1/4!important;--cell:clamp(64px,13vh,120px)}
+ #betbox,#judge,#result{grid-column:3!important;grid-row:1/4!important}
+ #betbox{background:var(--panel);border:3px solid #6d878c;border-radius:12px;box-shadow:0 6px 0 var(--edge);padding:18px}
+}
 </style>
 </head>
 <body>
