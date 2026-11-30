@@ -335,6 +335,12 @@ body.read .back p{font-size:1.25rem}
 body.read .front b{font-family:"Chakra Petch",sans-serif!important;font-weight:700;font-size:clamp(1.8rem,8vw,2.6rem)}
 body.read .cell{font-weight:700}
 body.read #yes,body.read #no{font-size:1.4rem}
+#goals button{font-size:1.4rem}body.read #goals button{font-size:1.1rem}
+@media(min-width:900px){
+ #setup .names{display:grid;grid-template-columns:1fr 1fr;column-gap:10px;align-content:start}
+ #setup .names>*{grid-column:1/-1}#setup .names>input{grid-column:auto}
+ #setup .names>p[style]{margin-top:10px!important}
+}
 </style>
 </head>
 <body>
@@ -362,12 +368,14 @@ body.read #yes,body.read #no{font-size:1.4rem}
 <p><b>Deine Chips sind deine Punkte.</b> Jeder startet mit 20.</p>
 <p>1. Setze 1, 3, 5, 10 oder 20 Chips und dreh.<br>2. <b>Satz-Runde:</b> Bilde einen Satz mit dem Stilmittel zum Thema. Die Mitspieler urteilen.<br>3. <b>Erkennen-Runde:</b> Wähle zum Beispiel das richtige Stilmittel.<br>4. Richtig: Einsatz × Walzenzahl dazu. Falsch: Einsatz weg.<br>5. Hilfe halbiert den Gewinn.</p>
 <p>🃏 <b>Joker</b> kaufst du vor dem Drehen im Shop.<br>✨ <b>Alliterations-Jackpot:</b> Beginnen Stilmittel und Thema mit demselben Buchstaben, verdoppelt sich der Gewinn.<br>🎲 Nach einem Gewinn: <b>Doppelt oder nichts</b>.</p>
-<p><b>Ziel:</b> zuerst 100 Chips haben oder als Letzter übrig sein.</p>
+<p><b>Ziel:</b> zuerst <span class="goaltxt">100</span> Chips haben oder als Letzter übrig sein.</p>
 </div>
 <div class="names"><p style="margin-top:12px"><b>Namen (1 bis 4 Spieler)</b></p>
 <input maxlength="14" placeholder="Spieler 1"><input maxlength="14" placeholder="Spieler 2"><input maxlength="14" placeholder="Spieler 3 (optional)"><input maxlength="14" placeholder="Spieler 4 (optional)">
 <p style="margin-top:14px"><b>Spielmodus</b></p>
 <div class="seg" id="modes"><button data-m="satz">✍ Satz bilden</button><button data-m="erk">🔍 Erkennen</button><button data-m="mix" class="sel">🎲 Gemischt</button></div>
+<p style="margin-top:14px"><b>Chips zum Sieg</b></p>
+<div class="seg" id="goals"><button data-g="50">50</button><button data-g="100" class="sel">100</button><button data-g="150">150</button><button data-g="200">200</button></div>
 <button id="timerbtn" class="toggle on">⏱ Zeitlimit: an</button>
 <p id="err" role="alert" hidden>⚠ Fehler: Trag mindestens einen Spieler ein!</p>
 <button class="big" id="start" style="margin-top:12px">Spiel starten</button>
@@ -394,7 +402,7 @@ body.read #yes,body.read #no{font-size:1.4rem}
 <div id="players"></div>
 <div class="cab"><div class="machine"><div class="reel"><small>Stilmittel</small><div class="win"><div id="r0"></div></div></div><div class="reel"><small>Thema</small><div class="win"><div id="r1"></div></div></div><div class="reel"><small>Gewinn</small><div class="win"><div id="r2"></div></div></div></div></div>
 <div id="betbox">
-<p class="betlabel">Wie viele Chips setzt du?<small>Ziel: 100 Chips sammeln</small></p>
+<p class="betlabel">Wie viele Chips setzt du?<small>Ziel: <span class="goaltxt">100</span> Chips sammeln</small></p>
 <div id="bets"></div>
 <div class="stakes"><div class="gain">Richtig<b id="pw"></b></div><div class="loss">Falsch<b id="pl"></b></div></div>
 <button class="big" id="spin" style="margin-top:10px">Drehen</button>
@@ -541,7 +549,7 @@ const J=[
  {k:"th",i:"🎯",n:"Thema tauschen",d:"Neues Thema (nur Satz-Runde)",p:2},
  {k:"hi",i:"💡",n:"Gratis-Hilfe",d:"Hilfe ohne halben Gewinn",p:3},
  {k:"x2",i:"✖2",n:"Doppelter Gewinn",d:"Verdoppelt den Gewinn dieser Runde",p:6}];
-let mode="mix",timerOn=true,mist={},rounds=0,winner=null,tId=0;
+let goal=100,mode="mix",timerOn=true,mist={},rounds=0,winner=null,tId=0;
 const SCREENS=["home","setup","learn","board","game"];
 function show(id){SCREENS.forEach(s=>$(s).hidden=s!=id);scrollTo(0,0)}
 function jk(p){return J.filter(j=>p.j[j.k]).map(j=>j.i+p.j[j.k]).join(" ")}
@@ -558,6 +566,7 @@ function banner(html){const d=document.createElement("div");d.className="banner"
 function shakeCab(){const c=document.querySelector(".cab");c.classList.remove("shake");c.offsetWidth;c.classList.add("shake")}
 
 $("modes").onclick=e=>{const b=e.target.closest("button");if(!b)return;mode=b.dataset.m;$("modes").querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x==b));beep(500,.06)};
+$("goals").onclick=e=>{const b=e.target.closest("button");if(!b)return;goal=+b.dataset.g;$("goals").querySelectorAll("button").forEach(x=>x.classList.toggle("sel",x==b));document.querySelectorAll(".goaltxt").forEach(s=>s.textContent=goal);beep(400+goal*2,.06)};
 $("timerbtn").onclick=()=>{timerOn=!timerOn;$("timerbtn").classList.toggle("on",timerOn);$("timerbtn").textContent="⏱ Zeitlimit: "+(timerOn?"an":"aus");beep(500,.06)};
 
 $("start").onclick=()=>{
@@ -661,10 +670,10 @@ function judge(ok){stopTimer();cur.locked=true;rounds++;
  $("msg").textContent=ok?`🎉 ${p.n} gewinnt ${w} Chips!`:`${p.n} verliert ${bet} Chips.`;
  $("sol").textContent=`${cur.s[0]}: ${cur.s[2]}. Beispiel: ${cur.s[1]}`;
  $("judge").hidden=true;$("result").hidden=false;$("riskbox").hidden=true;
- finish(ok&&p.c<100);
+ finish(ok&&p.c<goal);
 }
 function endCheck(){const alive=P.filter(x=>x.c>0);
- if(P[turn].c>=100){over=true;winner=P[turn]}
+ if(P[turn].c>=goal){over=true;winner=P[turn]}
  else if(!alive.length){over=true;winner=null}
  else if(P.length>1&&alive.length==1){over=true;winner=alive[0]}}
 function finish(canRisk){endCheck();$("risk").hidden=!(canRisk&&!over);$("next").hidden=false;$("next").textContent=over?"🏆 Siegerehrung":"Weiter";
@@ -681,7 +690,7 @@ function riskDone(ok){const p=P[turn],old=p.c,w=cur.won;
 // ===== Siegerehrung und Bestenliste =====
 const BK="stilmittelSlotsBest";
 function loadBest(){try{return JSON.parse(localStorage.getItem(BK))||[]}catch(e){return[]}}
-function saveBest(p){const l=loadBest();l.push({n:p.n,c:p.c,r:rounds,d:new Date().toLocaleDateString("de-AT")});l.sort((a,b)=>b.c-a.c||a.r-b.r);try{localStorage.setItem(BK,JSON.stringify(l.slice(0,10)))}catch(e){}}
+function saveBest(p){const l=loadBest();l.push({n:p.n,c:p.c,g:goal,r:rounds,d:new Date().toLocaleDateString("de-AT")});l.sort((a,b)=>b.c-a.c||a.r-b.r);try{localStorage.setItem(BK,JSON.stringify(l.slice(0,10)))}catch(e){}}
 function li(cls,...parts){const e=document.createElement("li");if(cls)e.className=cls;parts.forEach(t=>{const s=document.createElement("span");s.textContent=t;e.append(s)});return e}
 function showVictory(){stopTimer();closePop();if(winner)saveBest(winner);
  $("vtitle").textContent=winner?`${winner.n} gewinnt!`:"Spiel vorbei!";
@@ -694,7 +703,7 @@ function showVictory(){stopTimer();closePop();if(winner)saveBest(winner);
  for(let k=0;k<14;k++)setTimeout(()=>{if($("victory").hidden)return;burst(Math.random()*innerWidth,Math.random()*innerHeight*.6,80);beep(200+Math.random()*300,.12,0,"triangle",.1)},400+k*300)}
 $("vagain").onclick=()=>{$("victory").hidden=true;show("setup")};
 $("vhome").onclick=()=>{$("victory").hidden=true;show("home")};
-function showBoard(){const l=loadBest();$("blist").replaceChildren(...l.map((e,i)=>li("",`${i+1}. ${e.n}`,`${e.c} Chips · ${e.r} Runden`)));$("bempty").hidden=l.length>0;show("board")}
+function showBoard(){const l=loadBest();$("blist").replaceChildren(...l.map((e,i)=>li("",`${i+1}. ${e.n}`,`${e.c} Chips · Ziel ${e.g||100} · ${e.r} Runden`)));$("bempty").hidden=l.length>0;show("board")}
 $("boardbtn").onclick=()=>{beep(600,.08);showBoard()};
 $("bback").onclick=()=>show("home");
 
