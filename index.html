@@ -433,6 +433,20 @@ body.read .lcode{font-family:"Jersey 10",monospace!important}
 .moderow{width:100%;max-width:640px;flex-wrap:wrap;gap:12px}.moderow>*{flex:1 1 240px}
 .moderow .big{max-width:none!important;font-size:1.9rem!important;padding:14px 8px!important}
 body.read .moderow .big{font-size:1.5rem!important}
+/* Großer Spielen-Button und Auswahl */
+#playbig{width:100%;max-width:560px;font-size:3.2rem!important;padding:18px!important;animation:breathe 2.2s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.04)}}
+body.read #playbig{font-size:2.4rem!important}
+.mpick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 12px}
+#modepick .mcard2{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:none;padding:18px 10px 16px;border-radius:14px;border:4px solid #fff;color:#fff;font-size:1rem;text-shadow:2px 2px 0 #0007;transition:transform .1s}
+#modepick .mcard2:hover{transform:translateY(-4px) rotate(-1deg)}
+#modepick .local{background:var(--red);box-shadow:0 0 0 3px #170a2e,0 8px 0 3px #8a1f30}
+#modepick .onl{background:var(--blue);box-shadow:0 0 0 3px #170a2e,0 8px 0 3px #0b4fa0}
+.mcard2 .mi{font-size:3.2rem;line-height:1}
+.mcard2 b{font-weight:400;font-size:2.3rem;line-height:1}
+.mcard2 small{font-size:1.05rem;line-height:1.2;text-shadow:none;color:#fff}
+body.read .mcard2 b{font-size:1.7rem}
+@media(prefers-reduced-motion:reduce){#playbig{animation:none}}
 </style>
 </head>
 <body>
@@ -445,6 +459,14 @@ body.read .moderow .big{font-size:1.5rem!important}
 <div class="card vmiss"><h3>Nochmal üben</h3><div id="vmiss"></div></div>
 <div class="row vbtns"><button class="big" id="vagain">Nochmal spielen</button><button id="vhome">Startseite</button></div>
 </div></div>
+<div id="modepick" class="overlay" hidden><div class="card sheet">
+<h2>Wie wollt ihr spielen?</h2>
+<div class="mpick">
+<button id="play" class="mcard2 local"><span class="mi">🏠</span><b>Lokal</b><small>Alle spielen an diesem Gerät</small></button>
+<button id="online-btn" class="mcard2 onl"><span class="mi">🌐</span><b>Online</b><small>Jeder am eigenen Gerät, mit Lobby-Code</small></button>
+</div>
+<button class="small" id="mpclose" style="width:100%">Abbrechen</button>
+</div></div>
 <div id="pop" hidden><div id="word"></div><div class="math"><span id="mb"></span><i>×</i><span id="mm"></span></div><div id="total"></div><div id="wallet"><span id="wname"></span><b><i class="gold"></i><span id="wval"></span></b></div><div id="extra"></div><small>Tippen zum Weiterspielen</small></div>
 <main>
 <header class="logo"><h1 aria-label="Stilmittel Slots"><div class="w1" aria-hidden="true"><span style="--c:var(--l0);--i:0">S</span><span style="--c:var(--l1);--i:1">T</span><span style="--c:var(--l2);--i:2">I</span><span style="--c:var(--l3);--i:3">L</span><span style="--c:var(--l4);--i:4">M</span><span style="--c:var(--l5);--i:5">I</span><span style="--c:var(--l0);--i:6">T</span><span style="--c:var(--l1);--i:7">T</span><span style="--c:var(--l2);--i:8">E</span><span style="--c:var(--l3);--i:9">L</span></div><div class="w2" aria-hidden="true"><span style="--c:var(--l2);--i:2">S</span><span style="--c:var(--l3);--i:3">L</span><span style="--c:var(--l4);--i:4">O</span><span style="--c:var(--l5);--i:5">T</span><span style="--c:var(--l0);--i:6">S</span></div></h1><b>★</b><b>★</b><b>★</b><b>★</b></header>
@@ -453,7 +475,7 @@ body.read .moderow .big{font-size:1.5rem!important}
 <div class="rain" aria-hidden="true"><i class="gold" style="left:3%;--t:7s;--w:-1s"></i><i class="gold" style="left:14%;--t:9s;--w:-6s"></i><i class="gold" style="left:27%;--t:8s;--w:-3s"></i><i class="gold" style="left:72%;--t:10s;--w:-2s"></i><i class="gold" style="left:85%;--t:7.5s;--w:-5s"></i><i class="gold" style="left:94%;--t:9.5s;--w:-8s"></i><i class="gold" style="left:50%;--t:11s;--w:-7s"></i></div>
 <div class="fan" aria-hidden="true"><div class="pc" style="--r:-12deg;--y:20px;--c:var(--l3);--d:1"><b>×3</b><span>Klimax</span><i class="gold"></i></div><div class="pc" style="--r:0deg;--y:0px;--c:var(--l0);--d:2"><b>×5</b><span>Metapher</span><i class="gold"></i></div><div class="pc" style="--r:12deg;--y:20px;--c:var(--l1);--d:3"><b>×2</b><span>Anapher</span><i class="gold"></i></div></div>
 <p class="claim">Drehen. Satz bilden. Chips abräumen!</p>
-<div class="row moderow"><button class="big" id="play">🏠 Lokaler Modus</button><button class="big" id="online-btn">🌐 Online-Modus</button></div>
+<button class="big" id="playbig">▶ Spielen</button>
 <div class="row homerow"><button id="learnbtn">📚 Lernkarten</button><button id="boardbtn">🏆 Bestenliste</button></div>
 <div class="row homerow2"><button class="small musbtn">🎵 Musik: an</button><button class="small readbtn">👓 Lesemodus: aus</button></div>
 <p class="facts">1 bis 4 Spieler, 30 Stilmittel, Joker und Jackpots</p>
@@ -1063,6 +1085,11 @@ function backToLobby(){if(!NET){show("home");return}NET.running=false;if(NET.hos
 function hashJoin(){const m=location.hash.match(/^#join-([A-Z]{4})$/);if(m&&!NET){$("code").value=m[1];setTimeout(()=>$("online-btn").click(),50)}}
 hashJoin();addEventListener("hashchange",hashJoin);
 
+// ===== Spielen-Auswahl =====
+$("playbig").onclick=()=>{beep(523,.1);beep(784,.12,.08);$("modepick").hidden=false};
+$("mpclose").onclick=()=>{$("modepick").hidden=true};
+$("modepick").onclick=e=>{if(e.target==$("modepick"))$("modepick").hidden=true};
+["play","online-btn"].forEach(id=>$(id).addEventListener("click",()=>{$("modepick").hidden=true}));
 // ===== Navigation =====
 document.querySelectorAll("input").forEach(i=>i.addEventListener("input",()=>$("err").hidden=true));
 $("play").onclick=()=>{[392,523,659,784].forEach((f,i)=>beep(f,.14,i*.07));burst(innerWidth/2,innerHeight*.65,60);show("setup");
