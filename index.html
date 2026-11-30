@@ -447,6 +447,9 @@ body.read #playbig{font-size:2.4rem!important}
 .mcard2 small{font-size:1.05rem;line-height:1.2;text-shadow:none;color:#fff}
 body.read .mcard2 b{font-size:1.7rem}
 @media(prefers-reduced-motion:reduce){#playbig{animation:none}}
+.toast{position:fixed;left:50%;top:14px;z-index:13;transform:translateX(-50%);width:max-content;max-width:92vw;text-align:center;padding:10px 18px;border-radius:12px;font-size:1.4rem;color:#fff;border:3px solid #fff;box-shadow:0 0 0 3px #170a2e,0 6px 0 3px #0008;pointer-events:none;animation:toastin 2.6s both}
+.toast.good{background:#1f9d5c}.toast.bad{background:#c4161c}
+@keyframes toastin{0%{transform:translate(-50%,-120%)}10%,85%{transform:translate(-50%,0)}100%{transform:translate(-50%,-140%)}}
 </style>
 </head>
 <body>
@@ -846,10 +849,13 @@ function timeUp(){if(cur.locked)return;cur.locked=true;banner("ZEIT UM!");beep(1
  setTimeout(()=>judge(false),1300)}
 
 // ===== Auswertung =====
+// Online: Die große Gewinn-/Verlust-Animation sieht nur der Spieler selbst, die anderen bekommen eine kleine Meldung
+const fxMine=()=>!NET||mine();
+function toast(ok,t){document.querySelectorAll(".toast").forEach(x=>x.remove());const d=document.createElement("div");d.className="toast "+(ok?"good":"bad");d.textContent=(ok?"✔ ":"✘ ")+t;document.body.append(d);beep(ok?660:220,.1,0,"triangle",.06);setTimeout(()=>d.remove(),2600)}
 function judge(ok){stopTimer();cur.locked=true;rounds++;
  const p=P[turn],w=win(),old=p.c;
- if(ok){p.c+=w;celebrate(w,old,p.c,[bet,mtext()])}
- else{p.c-=bet;miss(cur.s[0]);shakeCab();lose(old,p.c)}
+ if(ok){p.c+=w;if(fxMine())celebrate(w,old,p.c,[bet,mtext()]);else toast(true,`${p.n}: richtig! +${w} Chips`)}
+ else{p.c-=bet;miss(cur.s[0]);if(fxMine()){shakeCab();lose(old,p.c)}else toast(false,`${p.n}: falsch. −${bet} Chips`)}
  streak[turn]=ok?(streak[turn]||0)+1:0;cur.won=ok?w:0;
  $("msg").textContent=ok?`🎉 ${p.n} gewinnt ${w} Chips!`:`${p.n} verliert ${bet} Chips.`;
  $("sol").textContent=`${cur.s[0]}: ${cur.s[2]}. Beispiel: ${cur.s[1]}`;
@@ -868,8 +874,8 @@ function startRisk(){$("risk").hidden=true;$("next").hidden=true;$("rwait").hidd
  banner("DOPPELT<br>ODER NICHTS!");beep(330,.1);beep(440,.1,.1);beep(660,.2,.2)}
 function riskCb(ok){beep(ok?880:150,.15,0,ok?"square":"sawtooth",.1);setTimeout(()=>riskDone(ok),ok?500:1100)}
 function riskDone(ok){const p=P[turn],old=p.c,w=cur.won;
- if(ok){p.c+=w;celebrate(w,old,p.c,null);$("msg").textContent=`🎲 Verdoppelt! ${p.n} gewinnt insgesamt ${2*w} Chips.`}
- else{p.c-=w;miss(cur.rq[0]);shakeCab();lose(old,p.c);$("msg").textContent=`🎲 Pech! Die ${w} Chips sind weg.`}
+ if(ok){p.c+=w;if(fxMine())celebrate(w,old,p.c,null);else toast(true,`${p.n}: verdoppelt! +${w} Chips`);$("msg").textContent=`🎲 Verdoppelt! ${p.n} gewinnt insgesamt ${2*w} Chips.`}
+ else{p.c-=w;miss(cur.rq[0]);if(fxMine()){shakeCab();lose(old,p.c)}else toast(false,`${p.n}: Risiko verloren. −${w} Chips`);$("msg").textContent=`🎲 Pech! Die ${w} Chips sind weg.`}
  $("sol").textContent=`${cur.rq[0]}: ${cur.rq[2]}. Beispiel: ${cur.rq[1]}`;
  $("riskbox").hidden=true;finish(false)}
 
