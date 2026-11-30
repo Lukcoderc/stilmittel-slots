@@ -6,6 +6,7 @@ Die Walzen zeigen ein Stilmittel, ein Thema und einen Multiplikator. Wer einen p
 
 - **Lokaler Modus:** 1 bis 4 Spieler an einem Gerät
 - **Online-Modus:** Lobby erstellen, Code teilen, jeder spielt am eigenen Gerät (2 bis 4 Spieler, Verbindung über PeerJS)
+- **Turnier:** bis zu 16 Spieler im KO-System, Duelle 1 gegen 1 (Best of 3, Multiple Choice, 25 Sekunden), Spiel um Platz 3, Turnierbaum für den Host
 - 30 Stilmittel mit Definition und Beispiel
 - Spielmodi: Satz bilden, Erkennen oder gemischt
 - Joker-Shop, Alliterations-Jackpot und „Doppelt oder nichts“
