@@ -517,6 +517,9 @@ body:has(#tour:not([hidden])) .logo,body:has(#duel:not([hidden])) .logo{width:mi
 #dq.rewind{animation:rewind 1.3s ease-in-out}
 @keyframes rewind{30%{transform:rotateX(70deg) scale(.9);opacity:.3}60%{transform:rotateX(-20deg)}100%{transform:none}}
 body.read .rp-t{font-family:"Jersey 10",monospace!important}
+.emopick{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.emopick button{font-size:1.6rem;padding:6px 0;background:var(--edge);box-shadow:0 3px 0 #060f40;border:3px solid transparent;font-family:system-ui,sans-serif!important}
+.emopick button.sel{border-color:var(--bulb);background:var(--blue);transform:translateY(-3px)}
 </style>
 </head>
 <body>
@@ -602,6 +605,8 @@ body.read .rp-t{font-family:"Jersey 10",monospace!important}
 <div id="onjoin">
 <p class="olabel">Dein Name</p>
 <input id="myname" maxlength="14" placeholder="Name" autocomplete="off">
+<p class="olabel">Dein Profilbild</p>
+<div id="emopick" class="emopick"></div>
 <button class="big" id="mkLobby">Lobby erstellen</button>
 <p class="or">oder einer Lobby beitreten</p>
 <div class="row joinrow"><input id="code" maxlength="4" placeholder="CODE" autocomplete="off" autocapitalize="characters"><button id="joinBtn">Beitreten</button></div>
@@ -1101,6 +1106,12 @@ function chkVotes(){if(!cur||cur.sent==null||cur.decided)return;const vs=voters(
  if(n<vs.length)return;cur.decided=true;const y=vs.filter(p=>cur.votes[p.id]).length,ok=y>=vs.length-y;
  setTimeout(()=>{$("votes").hidden=true;$("satzjudge").hidden=true;judge(ok)},600)}
 
+// ===== Profilbild =====
+const EMOS=["😎","🤓","🦊","🐼","🐸","🐱","🐶","🦁","🐵","🦄","🐙","🐧","🦉","🐲","👻","🤖","👽","🎃","🍕","🌵","⚡","🔥","🚀","🎸"];
+let myEmo=EMOS[Math.random()*EMOS.length|0];try{const s=localStorage.getItem("stilEmo");if(EMOS.includes(s))myEmo=s}catch(e){}
+function renderEmo(){$("emopick").replaceChildren(...EMOS.map(x=>{const b=document.createElement("button");b.textContent=x;b.className=x==myEmo?"sel":"";b.setAttribute("aria-label","Profilbild "+x);
+ b.onclick=()=>{myEmo=x;try{localStorage.setItem("stilEmo",x)}catch(e){}beep(700,.06);renderEmo()};return b}))}
+renderEmo();
 // ===== Verbindung (PeerJS) =====
 const PEERJS="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js",PFX="stilmittel-slots-v1-";
 const OFFLINE="Keine Verbindung zum Online-Server. Prüfe dein Internet. In der Vorschau von Claude geht der Online-Modus nicht: Öffne dafür lukcoderc.github.io/stilmittel-slots";
@@ -1120,7 +1131,7 @@ setInterval(()=>{if(!NET||!NET.ok)return;const now=Date.now();
 addEventListener("pagehide",()=>{if(NET)try{(NET.host?NET.conns:[NET.hc]).forEach(c=>c&&c.open&&c.send({t:"bye"}))}catch(e){}});
 function guard(ms){const id=setTimeout(()=>{if(!NET||!NET.ok)netFail({type:"timeout"})},ms);return id}
 async function createLobby(){onErr("");const n=myName();if(!n)return;busy(true,"Lobby wird erstellt …");try{await loadPeer()}catch(e){return netFail()}
- const tryOpen=left=>{const code=code4(),peer=new Peer(PFX+code,popt());NET={host:true,me:PFX+code,peer,code,conns:[],lobby:[{id:PFX+code,n}],running:false};const g=guard(12000);
+ const tryOpen=left=>{const code=code4(),peer=new Peer(PFX+code,popt());NET={host:true,me:PFX+code,peer,code,conns:[],lobby:[{id:PFX+code,n:myEmo+" "+n}],running:false};const g=guard(12000);
   peer.on("open",()=>{clearTimeout(g);NET.ok=true;busy(false);showLobby()});
   peer.on("connection",c=>hostConn(c));
   peer.on("disconnected",()=>{try{peer.reconnect()}catch(e){}});
@@ -1130,7 +1141,7 @@ function hostConn(c){c.last=Date.now();c.on("data",m=>{c.last=Date.now();hostMsg
 function hostMsg(c,m){if(!NET||!m||typeof m!="object")return;
  if(m.t=="join"){if(NET.running)return c.send({t:"err",m:"Das Spiel in dieser Lobby läuft schon."});
   if(NET.lobby.length>=(kind=="tour"?17:4))return c.send({t:"err",m:kind=="tour"?"Das Turnier ist voll (16 Spieler).":"Die Lobby ist voll (4 Spieler)."});
-  let n=String(m.n||"Spieler").slice(0,14).trim()||"Spieler",base=n,k=2;while(NET.lobby.some(p=>p.n==n))n=base.slice(0,12)+" "+k++;
+  let n=(EMOS.includes(m.e)?m.e:"🙂")+" "+(String(m.n||"Spieler").slice(0,14).trim()||"Spieler"),base=n,k=2;while(NET.lobby.some(p=>p.n==n))n=base.slice(0,12)+" "+k++;
   if(!NET.lobby.some(p=>p.id==c.peer))NET.lobby.push({id:c.peer,n});if(!NET.conns.includes(c))NET.conns.push(c);beep(880,.1);bcastLobby()}
  else if(m.t=="act"){m.from=c.peer;hostAct(m)}
  else if(m.t=="tans")tourAns(c.peer,m)
@@ -1145,7 +1156,7 @@ async function joinLobby(){onErr("");const n=myName();if(!n)return;const code=$(
  if(!/^[A-Z]{4}$/.test(code))return onErr("Der Lobby-Code hat 4 Buchstaben.");busy(true,"Verbinde …");try{await loadPeer()}catch(e){return netFail()}
  const peer=new Peer(undefined,popt());NET={host:false,me:null,peer,code,running:false};const g=guard(12000);
  peer.on("open",id=>{NET.me=id;const c=peer.connect(PFX+code,{reliable:true});NET.hc=c;
-  c.on("open",()=>{c.send({t:"join",n})});c.on("data",m=>{NET&&(NET.last=Date.now());clientMsg(m)});c.on("close",()=>hostGone())});
+  c.on("open",()=>{c.send({t:"join",n,e:myEmo})});c.on("data",m=>{NET&&(NET.last=Date.now());clientMsg(m)});c.on("close",()=>hostGone())});
  peer.on("error",err=>{clearTimeout(g);if(!NET||!NET.ok)netFail(err)});
  NET.g=g}
 function clientMsg(m){if(!NET||!m)return;
