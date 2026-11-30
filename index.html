@@ -810,6 +810,8 @@ body.read #led{font-family:"Jersey 10",monospace!important}
 .reel .cell.m5::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,#0000 35%,#ffffffcc 50%,#0000 65%) -150% 0/250% 100% no-repeat;animation:shine 1.2s ease-in-out infinite;pointer-events:none}
 @keyframes shine{to{background-position:150% 0}}
 @media(prefers-reduced-motion:reduce){.cab.mega,.cab.mega::before,.reel .cell.m5::after{animation:none}}
+#pop.dbl #mm{background:var(--bulb);color:#170a2e}
+#pop.dbl #extra{font-size:2rem;color:var(--bulb)}
 </style>
 </head>
 <body>
@@ -1087,10 +1089,10 @@ function setWallet(v){$("total").style.visibility="";$("wval").textContent=v;$("
 function fly(a,b,ms){if(calm())return;const c=document.createElement("i");c.className="gold fly";document.body.append(c);
  c.animate([{transform:`translate(${a.x}px,${a.y}px) scale(1.6)`},{transform:`translate(${(a.x+b.x)/2+(Math.random()-.5)*200}px,${(a.y+b.y)/2}px) scale(1.4)`,offset:.5},{transform:`translate(${b.x}px,${b.y}px) scale(.8)`}],{duration:ms,easing:"ease-in",fill:"forwards"}).onfinish=()=>c.remove()}
 const mid=e=>{const r=e.getBoundingClientRect();return{x:r.x+r.width/2-12,y:r.y+r.height/2-12}};
-function transfer(from,to,start){const diff=to-from,up=diff>0,n=Math.min(Math.abs(diff),14),gap=100,wa=$("wallet");
+function transfer(from,to,start,keep){const diff=to-from,up=diff>0,n=Math.min(Math.abs(diff),14),gap=100,wa=$("wallet");
  for(let i=1;i<=n;i++){
   later(()=>{const coin=mid($("wval")),far={x:Math.random()*innerWidth,y:innerHeight+30};up?fly(mid($("total")),coin,450):fly(coin,far,600)},start+i*gap);
-  later(()=>{$("wval").textContent=from+Math.round(diff*i/n);$("total").textContent=(up?"+":"−")+Math.round(Math.abs(diff)*(1-i/n));
+  later(()=>{$("wval").textContent=from+Math.round(diff*i/n);$("total").textContent=keep?"+"+keep:(up?"+":"−")+Math.round(Math.abs(diff)*(1-i/n));
    wa.className="";wa.offsetWidth;wa.className=up?"up":"down";beep(up?700+i*60:420-i*18,.08,0,up?"square":"sawtooth")},start+i*gap+(up?450:0));
  }
  const done=start+n*gap+(up?450:0);
@@ -1100,17 +1102,17 @@ function lose(from,to){closePop();const pop=$("pop");pop.className="bad";
  $("word").textContent="FALSCH!";$("total").textContent="−"+(from-to);$("extra").textContent=to<=0?"Keine Chips mehr!":"";setWallet(from);pop.hidden=false;
  [220,165,110].forEach((f,i)=>beep(f,.25,i*.16,"sawtooth"));setTimeout(()=>shards(innerWidth/2,innerHeight*.33,34),120);
  later(closePop,transfer(from,to,800)+1400)}
-function celebrate(w,from,to,math){closePop();const W=innerWidth,H=innerHeight,L=w>=25?3:w>=15?2:w>=6?1:0,pop=$("pop");
- pop.className="t"+L+(math===null?" nomath":"");
+function celebrate(w,from,to,math){closePop();const R_=math===null,tot=R_?2*w:w,W=innerWidth,H=innerHeight,L=tot>=25?3:tot>=15?2:tot>=6?1:0,pop=$("pop");
+ pop.className="t"+L+(R_?" dbl":"");
  $("word").textContent=math===null?"VERDOPPELT!":["RICHTIG!","STARK!","MEGA!","JACKPOT!"][L];
- if(math){$("mb").textContent=math[0];$("mm").textContent=math[1]}$("total").textContent="+0";
- $("extra").textContent=streak[turn]>1?`Serie: ${streak[turn]} richtig in Folge!`:"";setWallet(from);
+ if(R_){$("mb").textContent=w;$("mm").textContent="2"}else if(math){$("mb").textContent=math[0];$("mm").textContent=math[1]}$("total").textContent=R_?"+"+w:"+0";
+ $("extra").textContent=R_?`Dein Gewinn: ${w} → ${2*w} Chips`:streak[turn]>1?`Serie: ${streak[turn]} richtig in Folge!`:"";setWallet(from);
  pop.hidden=false;
  if(L==0)sparks(W/2,H*.35,34);else burst(W/2,H*.35,[0,50,110,180][L]);
  if(L>=2){flash();quake()}
  if(L==3)beep(90,.7,0,"sawtooth",.2);
  const steps=Math.min(w,[5,10,18,30][L]),gap=[70,80,90,100][L],start=L?700:450;
- for(let i=1;i<=steps;i++)later(()=>{const t=$("total");t.textContent="+"+Math.round(w*i/steps);t.classList.remove("bump");t.offsetWidth;t.classList.add("bump");beep(330*Math.pow(2,i/12),.09);sparks(W/2,H*.62,[3,5,8,10][L],"#43e08b")},start+i*gap);
+ for(let i=1;i<=steps;i++)later(()=>{const t=$("total");t.textContent="+"+Math.round((R_?w:0)+w*i/steps);t.classList.remove("bump");t.offsetWidth;t.classList.add("bump");beep(330*Math.pow(2,i/12),.09);sparks(W/2,H*.62,[3,5,8,10][L],"#43e08b")},start+i*gap);
  const end=start+steps*gap+100;
  later(()=>{
   [[523,659],[523,659,784],[523,659,784,1047,1319],[523,659,784,1047,784,1047,1319,1568,1319,1568,2093]][L].forEach((q,i)=>beep(q,L==3?.3:.2,i*.09));
@@ -1121,7 +1123,7 @@ function celebrate(w,from,to,math){closePop();const W=innerWidth,H=innerHeight,L
  },end);
  const shots=[0,0,5,16][L];
  for(let k=1;k<=shots;k++)later(()=>{firework(Math.random()*W,H*.08+Math.random()*H*.45,rnd(["#ffc531","#ff4d5e","#27b8ff","#43e08b","#d84bd0"]));beep(200+Math.random()*200,.12,0,"triangle",.12);if(L==3&&k%4==0){quake();coins(40)}},end+k*260);
- const done=transfer(from,to,end+[250,400,700,900][L]);
+ const done=transfer(from,to,end+[250,400,700,900][L],R_?2*w:0);
  later(closePop,Math.max(done+1300,end+[1100,1700,2800,5600][L]));
 }
 $("pop").onclick=closePop;
@@ -1304,7 +1306,7 @@ function startRisk(){$("risk").hidden=true;$("next").hidden=true;$("rwait").hidd
  banner("DOPPELT<br>ODER NICHTS!");beep(330,.1);beep(440,.1,.1);beep(660,.2,.2)}
 function riskCb(ok){beep(ok?880:150,.15,0,ok?"square":"sawtooth",.1);gT(()=>riskDone(ok),ok?500:1100)}
 function riskDone(ok){const p=P[turn],old=p.c,w=cur.won;
- if(ok){p.c+=w;if(fxMine())celebrate(w,old,p.c,null);else toast(true,`${p.n}: verdoppelt! +${w} Chips`);$("msg").textContent=`Verdoppelt! ${p.n} gewinnt insgesamt ${2*w} Chips.`}
+ if(ok){p.c+=w;if(fxMine())celebrate(w,old,p.c,null);else toast(true,`${p.n}: Gewinn verdoppelt! ${w} → ${2*w} Chips`);$("msg").textContent=`Verdoppelt! ${p.n} gewinnt insgesamt ${2*w} Chips.`}
  else{p.c-=w;miss(cur.rq[0]);if(fxMine()){shakeCab();lose(old,p.c)}else toast(false,`${p.n}: Risiko verloren. −${w} Chips`);$("msg").textContent=`Pech! Die ${w} Chips sind weg.`}
  $("sol").textContent=`${cur.rq[0]}: ${cur.rq[2]}. Beispiel: ${cur.rq[1]}`;
  $("riskbox").hidden=true;finish(false)}
