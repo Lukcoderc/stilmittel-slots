@@ -893,7 +893,7 @@ function mtext(){let t=String(cur.m);if(helped&&!cur.freeHelp)t+=" ÷2";if(cur.x
 function stakes(){$("jw").textContent=`+${win()} Chips`;$("jl").textContent=`−${bet} Chips`}
 function doHelp(free){if(cur.locked||helped)return;helped=true;cur.freeHelp=free;$("help").disabled=true;
  if(cur.type=="erk"){shuf([...$("opts").children].filter(b=>b.textContent!=cur.s[0])).slice(0,2).forEach(b=>{b.disabled=true;b.classList.add("gone")})}
- else{$("hint").hidden=false;$("hint").textContent=`💡 ${cur.s[2]}. Beispiel: ${cur.s[1]}`}
+ else{$("hint").hidden=false;$("hint").textContent=`💡 Erklärung: ${cur.s[2]}.`}
  stakes();renderJokers()}
 $("help").onclick=()=>{if(mine()&&cur&&!helped&&!cur.locked)act("help")};
 $("yes").onclick=()=>yn(true);$("no").onclick=()=>yn(false);
