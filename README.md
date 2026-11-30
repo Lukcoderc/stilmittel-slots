@@ -1,6 +1,6 @@
 # Stilmittel-Slots
 
-**▶ Jetzt spielen: https://lukcoderc.github.io/stilmittel-slots/**
+**Jetzt spielen: https://lukcoderc.github.io/stilmittel-slots/**
 
 Lernspiel zu rhetorischen Stilmitteln im Stil einer Slot Machine.
 
