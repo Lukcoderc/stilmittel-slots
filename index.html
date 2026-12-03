@@ -404,6 +404,12 @@ body.read .rtitle{font-weight:700;font-size:1.25rem}
 .joinrow input{flex:1.4;text-align:center;font-size:1.8rem;letter-spacing:.3em;text-transform:uppercase}
 .joinrow button{flex:1;background:var(--mint);color:#04331f;box-shadow:0 5px 0 #0d8a5b}
 .onerr{padding:10px;border-radius:10px;background:#8a1f30;border:3px solid var(--red);color:#fff;text-align:center}
+.qdesk{display:none!important}@media(min-width:900px){.gbar{display:none!important}.qdesk{display:inline-flex!important;color:#ff8da0!important}}
+.gbar{display:flex;justify-content:flex-end;margin-bottom:-6px}.gbar .small{min-height:0;height:38px;padding:0 14px}
+.qask{position:fixed;inset:0;z-index:90;background:#0d0620cc;display:flex;align-items:center;justify-content:center;padding:20px}.qask[hidden]{display:none}
+.qbox{background:#2b2350;border:3px solid #170a2e;box-shadow:0 0 0 3px #ffd23f,0 10px 0 #170a2e;border-radius:12px;padding:22px 22px 18px;max-width:340px;width:100%;text-align:center;animation:qin .18s ease-out}
+@keyframes qin{from{transform:scale(.9);opacity:0}}
+.qt{font-size:1.6rem;color:#ffd23f;margin:0 0 6px}.qs{margin:0 0 18px;color:#e8e2ff}.qrow{display:flex;gap:10px}.qrow button{flex:1}.qyes{background:#b9314a!important;color:#fff!important}
 .codebox{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}.lqr{position:relative;z-index:21;background:#fff;padding:8px;border:3px solid #170a2e;box-shadow:0 5px 0 #170a2e;line-height:0}.lqr svg{width:132px;height:132px;display:block;image-rendering:pixelated}
 .lcode{text-align:center;font-size:5rem;line-height:1;letter-spacing:.15em;color:var(--bulb);-webkit-text-stroke:8px #170a2e;paint-order:stroke fill;text-shadow:0 6px 0 #170a2e;padding:6px 0}
 #lplayers{list-style:none;display:flex;flex-direction:column;gap:6px}
@@ -941,7 +947,9 @@ body.read #led{font-family:"Jersey 10",monospace!important}
 <div id="dend" class="card dend" hidden><p id="dendt" class="dendt"></p><p id="dendp" class="dendp" hidden></p><p id="dendst" class="dendst" hidden></p><p id="dends" class="waitmsg"></p><button class="big" id="dendbtn" hidden>Zur Turnierübersicht</button></div>
 </section>
 
+<div id="quitask" class="qask" hidden role="dialog" aria-modal="true" aria-labelledby="qaskt"><div class="qbox"><p id="qaskt" class="qt">Spiel beenden?</p><p class="qs">Der aktuelle Spielstand geht verloren.</p><div class="qrow"><button class="small" id="qno">Weiterspielen</button><button class="small qyes" id="qyes">Beenden</button></div></div></div>
 <section id="game" hidden style="display:flex;flex-direction:column;gap:14px">
+<div class="gbar"><button class="small quitbtn" id="reset"><i class="px px-exit"></i><span>Spiel beenden</span></button></div>
 <div id="players"></div>
 <div class="cab"><div class="lights"></div><div class="mled"><span id="led">EINSATZ WÄHLEN</span></div><div class="machine"><div class="reel"><small>Stilmittel</small><div class="win"><div id="r0"></div></div></div><div class="reel"><small>Thema</small><div class="win"><div id="r1"></div></div></div><div class="reel"><small>Gewinn</small><div class="win"><div id="r2"></div></div></div></div><div class="lights bot"></div><div class="tray"></div></div>
 <div id="betbox">
@@ -976,7 +984,7 @@ body.read #led{font-family:"Jersey 10",monospace!important}
 <p id="rwait" class="waitmsg" hidden></p>
 <button class="big" id="next" style="margin-top:10px">Weiter</button>
 </div>
-<div class="row"><button class="small" id="sound"><i class="px px-speaker"></i><span>Ton: an</span></button><button class="small musbtn"><i class="px px-note"></i><span>Musik: an</span></button><button class="small readbtn"><i class="px px-glasses"></i><span>Lesemodus: aus</span></button><button class="small" id="reset"><i class="px px-exit"></i><span>Neues Spiel</span></button></div>
+<div class="row"><button class="small" id="sound"><i class="px px-speaker"></i><span>Ton: an</span></button><button class="small musbtn"><i class="px px-note"></i><span>Musik: an</span></button><button class="small readbtn"><i class="px px-glasses"></i><span>Lesemodus: aus</span></button><button class="small quitbtn qdesk" id="reset2"><i class="px px-exit"></i><span>Spiel beenden</span></button></div>
 </section>
 </main>
 <script>/* qrcode-generator (MIT, Kazuhiko Arase) */
@@ -1149,7 +1157,7 @@ function render(){
  $("bets").replaceChildren(...BETS.filter(v=>v<=maxBet()).map(v=>{const b=document.createElement("button");b.className="bet"+(v==bet?" sel":"");b.innerHTML=v+"<small>Chips</small>";b.disabled=v>P[turn].c||!mine()||spinning;b.onclick=()=>{if(mine()&&!spinning)act("bet",{v})};return b}));
  $("pw").textContent=`+${bet} bis +${bet*5}`;$("pl").textContent=`−${bet} Chips`;
  const my=mine();$("waitmsg").hidden=my;$("waitmsg").textContent=`${P[turn].n} ist dran …`;$("spin").hidden=$("shopbtn").hidden=!my;
- $("reset").lastChild.textContent=NET?"Spiel verlassen":"Neues Spiel";
+ document.querySelectorAll(".quitbtn").forEach(b=>b.lastChild.textContent=NET?"Spiel verlassen":"Spiel beenden");
 }
 function setLed(t){const e=$("led");if(!e)return;e.textContent=t;const m=e.parentNode;m.classList.remove("blink");m.offsetWidth;m.classList.add("blink")}
 function pullLever(){const c=document.querySelector(".cab");c.classList.remove("pull");c.offsetWidth;c.classList.add("pull")}
@@ -1736,7 +1744,9 @@ $("play").onclick=()=>{[392,523,659,784].forEach((f,i)=>beep(f,.14,i*.07));ring(
  c.onanimationend=e=>{if(e.animationName=="flyin"){c.classList.remove("enter");const r=c.getBoundingClientRect(),yb=Math.min(r.bottom,innerHeight-10);dust(r.x+40,yb,16);dust(r.right-40,yb,16);beep(140,.2,0,"triangle",.3)}}};
 $("back").onclick=()=>{$("err").hidden=true;show("home")};
 function reset(){gen++;stopTimer();closePop();spinning=false;cur=null;over=false;parts=[];document.body.classList.remove("fast","quake");document.querySelectorAll("#turn,.banner,.vsi,.repeat,.toast").forEach(x=>x.remove());$("shop").hidden=true;$("victory").hidden=true;if(NET){netClose();showOnline();return}show("setup")}
-$("reset").onclick=reset;
+$("reset2").onclick=()=>$("reset").click();$("reset").onclick=()=>{$("qaskt").textContent=NET?"Spiel verlassen?":"Spiel beenden?";$("qyes").textContent=NET?"Verlassen":"Beenden";$("quitask").hidden=false;$("qno").focus()};
+$("qno").onclick=()=>$("quitask").hidden=true;$("qyes").onclick=()=>{$("quitask").hidden=true;reset()};
+$("quitask").onclick=e=>{if(e.target.id=="quitask")$("quitask").hidden=true};
 $("next").onclick=()=>{if(over)return showVictory();if(mine()||(NET&&NET.host))act("next")};
 // Animation beim Spielerwechsel
 const PC=["var(--l4)","var(--l0)","var(--l3)","var(--l2)"];
