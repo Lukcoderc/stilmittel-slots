@@ -415,6 +415,9 @@ body.read .rtitle{font-weight:700;font-size:1.25rem}
 #lplayers{list-style:none;display:flex;flex-direction:column;gap:6px}
 #lplayers li{padding:8px 12px;border-radius:10px;background:var(--edge);border:3px solid #4b6066;font-size:1.4rem;animation:fadeup .3s both}
 #lplayers li.me{border-color:var(--mint)}
+#lplayers.many{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:5px;max-height:min(46vh,420px);overflow-y:auto;padding-right:4px}
+#lplayers.many li{font-size:1.1rem;padding:4px 8px;border-width:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lplayers.many li.host{grid-column:1/-1}
 #hostset{display:flex;flex-direction:column;gap:8px}
 #hostset .seg,#hostset .toggle{margin-top:0}
 #ostart{margin-top:10px}#ostart:disabled{opacity:.6}
@@ -667,6 +670,22 @@ body:has(#tour:not([hidden])) main{max-width:1820px}
 @media(min-width:900px){#tour .bracket{min-height:calc(100vh - 330px)}}
 .bracket .mb.live .mr:first-child,.tthird .mb.live .mr:first-child{padding-top:13px}
 .lvb{top:-11px;right:10px}
+/* Turnier mit 32: zweiseitiger Baum */
+.bracket.b32{--gap:24px;--cw:clamp(112px,8vw,200px)}.bracket.b32 .bcol{min-width:0;flex-basis:auto}
+.bracket.b32 .bh{font-size:clamp(.95rem,.9vw,1.3rem);white-space:nowrap}
+.bracket.b32 .mr{padding:1px 7px;font-size:clamp(.9rem,.85vw,1.2rem)}
+.bracket.b32 .mw{padding:3px 0}
+.bracket.b32 .pips i{width:8px;height:8px}
+.bracket.b32 .lvb small{display:none}
+.bcol.rt.cn .mw::after,.bcol.rt.cn1 .mw::after{left:auto;right:100%}
+.bcol.rt.cn .mw:nth-child(odd)::before,.bcol.rt.cn .mw:nth-child(even)::before{left:auto;right:calc(100% + var(--gap)/2 - 3px)}
+.bcol.rt.in .mb::before{right:auto;left:100%}
+.bracket.b32 .bcol.mid{width:calc(var(--cw) * 1.25)}
+.mw.fcenter{flex-direction:column;justify-content:center}
+.mw.fcenter>.mb{width:100%}
+.mw.fcenter .tchamp{position:absolute;left:0;right:0;bottom:calc(50% + 46px);padding:10px 8px}
+.mw.fcenter .tchamp .px{width:44px;height:44px}
+@media(max-width:899px){.bracket.b32{--cw:124px;--gap:18px}}
 /* ===== Einheitliche Buttons ===== */
 .px-speaker{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2012%2010%27%20shape-rendering%3D%27crispEdges%27%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M4%200h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M3%201h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M4%201h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M8%201h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M2%202h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%238fa3a8%27%20d%3D%27M3%202h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M4%202h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M9%202h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M0%203h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M1%203h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%238fa3a8%27%20d%3D%27M2%203h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%238fa3a8%27%20d%3D%27M3%203h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M4%203h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M6%203h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M9%203h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M0%204h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%238fa3a8%27%20d%3D%27M1%204h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%238fa3a8%27%20d%3D%27M2%204h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%238fa3a8%27%20d%3D%27M3%204h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M4%204h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M7%204h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M9%204h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M0%205h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%238fa3a8%27%20d%3D%27M1%205h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%238fa3a8%27%20d%3D%27M2%205h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%238fa3a8%27%20d%3D%27M3%205h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M4%205h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M7%205h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M9%205h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M0%206h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M1%206h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%238fa3a8%27%20d%3D%27M2%206h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%238fa3a8%27%20d%3D%27M3%206h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M4%206h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M6%206h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M9%206h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M2%207h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%238fa3a8%27%20d%3D%27M3%207h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M4%207h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M9%207h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M3%208h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M4%208h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M8%208h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M4%209h1v1h-1z%27/%3E%3C/svg%3E")}.px-exit{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2012%2010%27%20shape-rendering%3D%27crispEdges%27%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M0%200h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M1%200h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M2%200h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M3%200h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M4%200h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M5%200h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M0%201h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M5%201h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M0%202h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M5%202h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M8%202h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M0%203h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M5%203h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M8%203h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M9%203h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M0%204h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M5%204h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M6%204h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M7%204h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M8%204h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M9%204h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M10%204h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M0%205h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M5%205h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M6%205h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M7%205h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M8%205h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M9%205h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M10%205h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M0%206h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M5%206h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M8%206h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M9%206h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M0%207h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M5%207h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M8%207h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M0%208h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M5%208h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M0%209h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M1%209h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M2%209h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M3%209h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M4%209h1v1h-1z%27/%3E%3Cpath%20fill%3D%27%23f4f1e4%27%20d%3D%27M5%209h1v1h-1z%27/%3E%3C/svg%3E")}
 button{display:inline-flex;align-items:center;justify-content:center;gap:.4em;line-height:1.1;min-height:50px;text-align:center}
@@ -906,7 +925,7 @@ body.read #led{font-family:"Jersey 10",monospace!important}
 <ul id="lplayers"></ul>
 <div id="hostset">
 <p class="olabel">Spielart</p>
-<div class="seg" id="okind"><button data-k="normal" class="sel"><i class="px px-coin"></i>Normal (2–4)</button><button data-k="tour"><i class="px px-trophy"></i>Turnier (2–16)</button></div>
+<div class="seg" id="okind"><button data-k="normal" class="sel"><i class="px px-coin"></i>Normal (2–4)</button><button data-k="tour"><i class="px px-trophy"></i>Turnier (2–32)</button></div>
 <p id="tourinfo" class="tourinfo" hidden>KO-System, jedes Duell Best of 3. Wer zuerst richtig antwortet, bekommt den Punkt. Du bist Spielleiter und siehst den Turnierbaum.</p>
 <div id="normset">
 <p class="olabel">Spielmodus</p>
@@ -1467,7 +1486,7 @@ async function createLobby(){onErr("");const n=myName();if(!n)return;busy(true,"
 function hostConn(c){c.last=Date.now();c.on("data",m=>{c.last=Date.now();hostMsg(c,m)});c.on("close",()=>hostLeave(c.peer));c.on("error",()=>hostLeave(c.peer))}
 function hostMsg(c,m){if(!NET||!m||typeof m!="object")return;
  if(m.t=="join"){if(NET.running)return c.send({t:"err",m:"Das Spiel in dieser Lobby läuft schon."});
-  if(NET.lobby.length>=(kind=="tour"?17:4))return c.send({t:"err",m:kind=="tour"?"Das Turnier ist voll (16 Spieler).":"Die Lobby ist voll (4 Spieler)."});
+  if(NET.lobby.length>=(kind=="tour"?33:4))return c.send({t:"err",m:kind=="tour"?"Das Turnier ist voll (32 Spieler).":"Die Lobby ist voll (4 Spieler)."});
   let n=(EMOS.includes(m.e)?m.e:"🙂")+" "+(String(m.n||"Spieler").slice(0,14).trim()||"Spieler"),base=n,k=2;while(NET.lobby.some(p=>p.n==n))n=base.slice(0,12)+" "+k++;
   if(!NET.lobby.some(p=>p.id==c.peer))NET.lobby.push({id:c.peer,n});if(!NET.conns.includes(c))NET.conns.push(c);beep(880,.1);bcastLobby()}
  else if(m.t=="act"){m.from=c.peer;hostAct(m)}
@@ -1515,8 +1534,8 @@ function showLobby(){onErr("");show("online");$("onjoin").hidden=true;$("lobby")
 function joinURL(c){const b=/github\.io$|localhost|127\.0\.0\.1/.test(location.hostname)?location.origin+location.pathname:"https://lukcoderc.github.io/stilmittel-slots/";return b+"#join-"+c}
 function drawQR(c){const el=$("lqr");if(el.dataset.c==c)return;el.dataset.c=c;try{const q=qrcode(0,"M");q.addData(joinURL(c));q.make();const n=q.getModuleCount();let r="";for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))r+=`M${x} ${y}h1v1h-1z`;el.innerHTML=`<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><path fill="#170a2e" d="${r}"/></svg>`}catch(e){el.hidden=true}}
 function renderLobby(){if(!NET)return;const L=NET.lobby||[];$("lcode").textContent=NET.code;drawQR(NET.code);$("lcount").textContent=L.length;
- const T_=kind=="tour";$("lmax").textContent=T_?16:4;$("lcount").textContent=T_?L.length-1:L.length;
- $("lplayers").replaceChildren(...L.map((p,i)=>li((p.id==NET.me?"me":"")+(i==0?" host":""),p.n+(i==0&&T_?" (Spielleitung)":"")+(p.id==NET.me?" (du)":""))));
+ const T_=kind=="tour";$("lmax").textContent=T_?32:4;$("lcount").textContent=T_?L.length-1:L.length;
+ $("lplayers").classList.toggle("many",L.length>8);$("lplayers").replaceChildren(...L.map((p,i)=>li((p.id==NET.me?"me":"")+(i==0?" host":""),p.n+(i==0&&T_?" (Spielleitung)":"")+(p.id==NET.me?" (du)":""))));
  $("hostset").hidden=!NET.host;$("lwait").hidden=NET.host;
  $("lsettings").textContent=T_?"Turnier · KO-System · Best of 3":`Modus: ${{satz:"Satz bilden",erk:"Erkennen",mix:"Gemischt"}[mode]} · Ziel: ${goal} Chips · Zeitlimit: ${timerOn?"an":"aus"}`;
  if(T_){const n=L.length-1;$("ostart").disabled=n<2;$("ostart").textContent=n<2?"Warte auf mindestens 2 Spieler …":`Turnier mit ${n} Spielern starten`}
@@ -1550,7 +1569,7 @@ const QT=[
  {n:"Erklärung erkennen",p:()=>"Welches Stilmittel passt zur Erklärung?",t:s=>s[2],o:s=>s[0],long:false},
  {n:"Beispiel finden",p:s=>`Welches Beispiel passt zu „${s[0]}“?`,t:()=>"",o:s=>s[1],long:true},
  {n:"Erklärung finden",p:s=>`Was bedeutet „${s[0]}“?`,t:()=>"",o:s=>s[2],long:true}];
-const RN=(ri,total)=>["Finale","Halbfinale","Viertelfinale","Achtelfinale"][total-1-ri]||"Runde "+(ri+1);
+const RN=(ri,total)=>["Finale","Halbfinale","Viertelfinale","Achtelfinale","Sechzehntelfinale"][total-1-ri]||"Runde "+(ri+1);
 const hrnd=a=>a[Math.random()*a.length|0],hshuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 function connOf(id){return NET&&NET.conns.find(c=>c.peer==id&&c.open)}
 function tsend(id,m){const c=connOf(id);if(c)c.send(m)}
@@ -1619,11 +1638,20 @@ function renderBracket(v){CL.view=v;const box=$("bracket");if(!box)return;const 
   b.append(row(m,"a"),row(m,"b"));if(m.st=="play"){const l=el("span","lvb");l.append(el("b","","LIVE"),el("small","","Frage "+Math.max(1,m.qn)));b.append(l)}
   w.append(b);return w};
  const col=(title,cls,nodes)=>{const c=el("div","bcol "+cls);c.append(el("p","bh",title));const ms=el("div","bms");ms.append(...nodes);c.append(ms);return c};
- const cols=v.rounds.map((r,i)=>col(RN(i,R),(i<R-1?"cn":"cn1")+(i>0?" in":"")+(i==R-1?" fin":""),r.map(m=>mw(m,i==R-1?" fm":""))));
  const f=v.rounds[R-1][0],champ=f.st=="done"&&f.w?f[f.w]:null;
- const cw=el("div","mw");const cb=el("div","tchamp"+(champ?" has":""));cb.append(el("i","px px-trophy"),el("small","","Turniersieger"),el("b","",champ||"?"));cw.append(cb);
- cols.push(col("Sieger","chc",[cw]));box.replaceChildren(...cols);
- box.classList.toggle("b16",R>=4);box.classList.toggle("b8",R==3);
+ const cb=el("div","tchamp"+(champ?" has":""));cb.append(el("i","px px-trophy"),el("small","","Turniersieger"),el("b","",champ||"?"));
+ let cols;
+ if(R>=5){// Großes Turnier: Baum von beiden Seiten zur Mitte
+  const half=(r,s)=>{const h=r.length/2;return s?r.slice(h):r.slice(0,h)};
+  const SN=i=>RN(i,R).replace("Sechzehntelfinale","1/16-Finale");
+  const L=v.rounds.slice(0,R-1).map((r,i)=>col(SN(i),(i<R-2?"cn":"cn1")+(i>0?" in":""),half(r,0).map(m=>mw(m))));
+  const Rt=v.rounds.slice(0,R-1).map((r,i)=>col(SN(i),"rt "+(i<R-2?"cn":"cn1")+(i>0?" in":""),half(r,1).map(m=>mw(m)))).reverse();
+  const fw=mw(f," fm");fw.classList.add("fcenter");fw.append(cb);
+  cols=[...L,col("Finale","fin mid",[fw]),...Rt]}
+ else{cols=v.rounds.map((r,i)=>col(RN(i,R),(i<R-1?"cn":"cn1")+(i>0?" in":"")+(i==R-1?" fin":""),r.map(m=>mw(m,i==R-1?" fm":""))));
+  const cw=el("div","mw");cw.append(cb);cols.push(col("Sieger","chc",[cw]))}
+ box.replaceChildren(...cols);
+ box.classList.toggle("b32",R>=5);box.classList.toggle("b16",R>=4);box.classList.toggle("b8",R==3);
  const tb=$("tthird");tb.hidden=!v.third;if(v.third){tb.replaceChildren(el("p","bh","Spiel um Platz 3"),mw(v.third," thr"))}
  // Fortschritt der Runden
  const all=v.rounds.flat().concat(v.third?[v.third]:[]),live=all.filter(m=>m.st=="play").length,cur_=v.rounds.findIndex(r=>r.some(m=>m.st!="done"));
