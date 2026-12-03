@@ -789,6 +789,8 @@ body.read #led{font-family:"Jersey 10",monospace!important}
 .reel .cell{position:relative;box-shadow:inset 0 0 0 2px #ffffff40,inset 0 -4px 0 #0000002e;color:#fff!important;font-weight:800;text-shadow:0 2px 0 #170a2e99}
 .reel .cell.th{background:#f4f1e4;color:#1a0b3d!important;text-shadow:none;box-shadow:inset 0 0 0 2px #fff,inset 0 -4px 0 #0000001a}
 .reel .cell.gw{background:#2a8f6a}.reel .cell.gg{background:#b9314a}.reel .cell.gb{background:#3366c2}.reel .cell.gs{background:#7a3fb6}
+@media(max-width:600px){.reel .cell.mys{font-size:.8em}}
+.reel .cell.mys{white-space:nowrap;overflow-wrap:normal;word-break:normal;background:#2b2350;color:#ffd23f!important;text-shadow:0 2px 0 #0d0620}
 .reel .cell.m1{background:#56636b}
 .reel .cell.m2{background:#2a8fb8}
 .reel .cell.m3{background:#b33dbf}
@@ -1029,7 +1031,7 @@ $("sound").onclick=()=>{mute=!mute;try{localStorage.setItem("stilSound",mute?"0"
 $("sound").lastChild.textContent="Ton: "+(mute?"aus":"an");
 // Farben auf den Walzen: Multiplikator nach Wert, Stilmittel nach Gruppe, Thema mit eigener Farbe
 const GRP={w:["Alliteration","Anapher","Epipher","Repetitio","Parallelismus","Pleonasmus","Tautologie"],g:["Antithese","Oxymoron","Paradoxon","Chiasmus","Ironie","Litotes"],b:["Metapher","Metonymie","Personifikation","Symbol","Vergleich","Hyperbel","Euphemismus","Onomatopoesie","Neologismus"],s:["Ellipse","Inversion","Parenthese","Hypotaxe","Parataxe","Correctio","Rhetorische Frage","Klimax"]};
-function cellCls(t){const m=/^×(\d)$/.exec(t);if(m)return" m"+m[1];const ti=T.indexOf(t);if(ti>=0)return" th t"+(ti%6);for(const k in GRP)if(GRP[k].includes(t))return" gp g"+k;return""}
+function cellCls(t){const m=/^×(\d)$/.exec(t);if(m)return" m"+m[1];const ti=T.indexOf(t);if(ti>=0)return" th t"+(ti%6);for(const k in GRP)if(GRP[k].includes(t))return" gp g"+k;return" mys"}
 function strip(i,list){$("r"+i).replaceChildren(...list.map(t=>{const d=document.createElement("div");d.className="cell"+cellCls(t)+(t.length>12?" long":"");d.textContent=t;return d}))}
 const pools=[()=>rnd(S)[0],()=>rnd(T),()=>"×"+rnd(M)];
 function idle(){reels().forEach(r=>r.classList.remove("lock","hot","wait"));pools.forEach((f,i)=>{const e=$("r"+i);e.style.transition="none";e.style.transform="";strip(i,[f(),["Dreh","mich","!"][i],f()])})}
