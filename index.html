@@ -1461,23 +1461,32 @@ renderEmo();
 // ===== Verbindung (PeerJS) =====
 const PEERJS="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js",PFX="stilmittel-slots-v1-";
 const OFFLINE="Keine Internetverbindung. Prüfe dein Internet und versuche es nochmal.";
-function loadPeer(){return window.Peer?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement("script");s.src=PEERJS;s.onload=ok;s.onerror=()=>no();document.head.append(s)})}
-const popt=()=>window.PEER_OPT||{debug:0};
+function loadJS(u){return new Promise((ok,no)=>{const s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)})}
+// zweiter Download-Server, falls unpkg blockiert ist
+function loadPeer(){return window.Peer?Promise.resolve():loadJS(PEERJS).catch(()=>loadJS("https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"))}
+const SANDBOX=!/github\.io$|localhost|127\.0\.0\.1/.test(location.hostname)&&location.protocol!="file:";
+const popt=()=>window.PEER_OPT||{debug:0,config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"},{urls:"stun:stun.cloudflare.com:3478"},{urls:"stun:global.stun.twilio.com:3478"}]}};
 function code4(){const A="ABCDEFGHJKLMNPQRSTUVWXYZ";let c="";for(let i=0;i<4;i++)c+=A[Math.random()*A.length|0];return c}
 function onErr(t){$("onerr").hidden=!t;$("onerr").textContent=t||"";if(t){beep(160,.3,0,"sawtooth",.1)}}
 function busy(on,t){$("mkLobby").disabled=$("joinBtn").disabled=on;$("onbusy").hidden=!on;if(t)$("onbusy").textContent=t}
 function myName(){const n=$("myname").value.trim().slice(0,14);if(!n){onErr("Gib zuerst deinen Namen ein.");$("myname").focus();return""}try{localStorage.setItem("stilName",n)}catch(e){}return n}
 function netFail(err){const t=err&&err.type;busy(false);
- if(t=="peer-unavailable")onErr("Keine Lobby mit diesem Code gefunden. Prüfe den Code.");else onErr(OFFLINE);netClose()}
+ if(t=="peer-unavailable")onErr("Keine Lobby mit diesem Code gefunden. Prüfe den Code und ob die Lobby noch offen ist.");
+ else if(SANDBOX)onErr("Der Online-Modus geht nur über den Spiel-Link: lukcoderc.github.io/stilmittel-slots");
+ else if(!navigator.onLine)onErr(OFFLINE);
+ else if(t=="load")onErr("Der Online-Dienst wird von diesem Netzwerk blockiert (z. B. Schul-WLAN). Probiere es mit mobilen Daten.");
+ else if(t=="p2p")onErr("Die Lobby wurde gefunden, aber die Verbindung klappt nicht. Euer Netzwerk blockiert vermutlich direkte Verbindungen. Probiert es mit mobilen Daten oder einem Handy-Hotspot.");
+ else onErr("Der Online-Server antwortet gerade nicht. Versuch es in einer Minute nochmal. Hilft das nicht, probiere mobile Daten.");
+ netClose()}
 function netClose(){if(NET){try{(NET.host?NET.conns:[NET.hc]).forEach(c=>c&&c.open&&c.send({t:"bye"}))}catch(e){}const pr=NET.peer;setTimeout(()=>{try{pr.destroy()}catch(e){}},150)}NET=null;spinning=false}
 // Herzschlag: merkt, wenn jemand die Seite schließt oder die Verbindung verliert
 setInterval(()=>{if(!NET||!NET.ok)return;const now=Date.now();
  if(NET.host){NET.conns.forEach(c=>{if(c.open)c.send({t:"ping"});if(now-(c.last||now)>9000){try{c.close()}catch(e){}hostLeave(c.peer)}})}
  else if(now-(NET.last||now)>9000)hostGone()},2000);
 addEventListener("pagehide",()=>{if(NET)try{(NET.host?NET.conns:[NET.hc]).forEach(c=>c&&c.open&&c.send({t:"bye"}))}catch(e){}});
-function guard(ms){const id=setTimeout(()=>{if(!NET||!NET.ok)netFail({type:"timeout"})},ms);return id}
-async function createLobby(){onErr("");const n=myName();if(!n)return;busy(true,"Lobby wird erstellt …");try{await loadPeer()}catch(e){return netFail()}
- const tryOpen=left=>{const code=code4(),peer=new Peer(PFX+code,popt());NET={host:true,me:PFX+code,peer,code,conns:[],lobby:[{id:PFX+code,n:myEmo+" "+n}],running:false};const g=guard(12000);
+function guard(ms){const id=setTimeout(()=>{if(!NET||!NET.ok)netFail({type:NET&&NET.stage=="p2p"?"p2p":"timeout"})},ms);return id}
+async function createLobby(){onErr("");const n=myName();if(!n)return;busy(true,"Lobby wird erstellt …");try{await loadPeer()}catch(e){return netFail({type:"load"})}
+ const tryOpen=left=>{const code=code4(),peer=new Peer(PFX+code,popt());NET={host:true,me:PFX+code,peer,code,conns:[],lobby:[{id:PFX+code,n:myEmo+" "+n}],running:false};const g=guard(15000);
   peer.on("open",()=>{clearTimeout(g);NET.ok=true;busy(false);showLobby()});
   peer.on("connection",c=>hostConn(c));
   peer.on("disconnected",()=>{try{peer.reconnect()}catch(e){}});
@@ -1499,9 +1508,9 @@ function hostLeave(id){if(!NET||!NET.host)return;const had=NET.lobby.some(p=>p.i
 function lobbyMsg(){return{t:"lobby",players:NET.lobby,set:{mode,goal,timerOn,kind}}}
 function bcastLobby(){if(!NET||!NET.host)return;const m=lobbyMsg();NET.conns.forEach(c=>c.open&&c.send(m));renderLobby()}
 async function joinLobby(){onErr("");const n=myName();if(!n)return;const code=$("code").value.trim().toUpperCase();
- if(!/^[A-Z]{4}$/.test(code))return onErr("Der Lobby-Code hat 4 Buchstaben.");busy(true,"Verbinde …");try{await loadPeer()}catch(e){return netFail()}
- const peer=new Peer(undefined,popt());NET={host:false,me:null,peer,code,running:false};const g=guard(12000);
- peer.on("open",id=>{NET.me=id;const c=peer.connect(PFX+code,{reliable:true});NET.hc=c;
+ if(!/^[A-Z]{4}$/.test(code))return onErr("Der Lobby-Code hat 4 Buchstaben.");busy(true,"Verbinde …");try{await loadPeer()}catch(e){return netFail({type:"load"})}
+ const peer=new Peer(undefined,popt());NET={host:false,me:null,peer,code,running:false};const g=guard(20000);
+ peer.on("open",id=>{NET.me=id;NET.stage="p2p";busy(true,"Verbinde mit der Lobby …");const c=peer.connect(PFX+code,{reliable:true});NET.hc=c;
   c.on("open",()=>{c.send({t:"join",n,e:myEmo})});c.on("data",m=>{NET&&(NET.last=Date.now());clientMsg(m)});c.on("close",()=>hostGone())});
  peer.on("error",err=>{clearTimeout(g);if(!NET||!NET.ok)netFail(err)});
  NET.g=g}
